@@ -1,4 +1,5 @@
 .x-reveal-ready [data-preview-block]{opacity:0;transform:translateY(12px);transition:opacity 300ms ease,transform 300ms ease}
 .x-reveal-ready [data-preview-block].x-revealed{opacity:1;transform:none}
 .x-reveal-ready [data-preview-block].x-reveal-static{transition:none}
+.x-reveal-ready [data-preview-block].x-revealed [data-preview-block]{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.x-reveal-ready [data-preview-block]{transform:none;transition:opacity 300ms ease}}
