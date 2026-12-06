@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "dataVersion": 2,
+  "document": {
+    "title": "HighLight Tokyo合同会社｜イベント企画書（見やすく整えた版）",
+    "category": "事業・レーベル資料",
+    "status": "下書き",
+    "template": "internal"
+  },
+  "media": [],
+  "assets": [
+    {
+      "file": "assets/style.css",
+      "role": "style"
+    },
+    {
+      "file": "assets/app.js",
+      "role": "script"
+    },
+    {
+      "file": "assets/reveal.css",
+      "role": "reveal-style"
+    },
+    {
+      "file": "assets/reveal.js",
+      "role": "reveal-script"
+    }
+  ]
+}

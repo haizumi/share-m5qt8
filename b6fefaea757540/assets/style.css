@@ -1,0 +1,25 @@
+:root{--border:#e2e0db;--dim:#5f6368;--accent:#0f766e;--accent-soft:#ccfbf1}
+*{margin:0;padding:0;box-sizing:border-box}
+ul,ol{list-style:none}
+body{font-family:"BIZ UD Gothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:#f6f5f2;color:#434343;padding:28px 14px 56px;line-height:1.65;-webkit-font-smoothing:antialiased}
+strong,b{font-weight:700}
+h1,h2,h3{font-weight:700 !important}
+img{max-width:100%;height:auto}
+button{font:inherit;background:none;border:none;color:inherit}
+a{color:#2563eb}
+details.toc>summary::-webkit-details-marker{display:none}
+details.toc .toc-caret{display:inline-block;transition:transform .15s ease}
+details.toc[open] .toc-caret{transform:rotate(90deg)}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel .panel-caret{display:inline-block;transition:transform .15s ease}
+details.panel[open] .panel-caret{transform:rotate(90deg)}
+@media (max-width:920px){[data-cols="3"],[data-cols="4"],[data-cols="5"],[data-cols="6"]{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:560px){[data-cols="3"],[data-cols="4"],[data-cols="5"],[data-cols="6"]{grid-template-columns:1fr!important}}
+@media (max-width:640px){.pf-list-card{flex-direction:column!important;height:auto!important}.pf-list-thumb{width:100%!important;height:auto!important;min-height:0!important}.pf-list-thumb img{height:auto!important;aspect-ratio:16/9}}
+@media (max-width:640px){.pf-list-card{gap:12px!important;padding:12px!important}.pf-list-title{-webkit-line-clamp:2!important}.pf-list-chips{overflow:visible!important;max-height:none!important}.pf-list-foot{flex-wrap:wrap!important;row-gap:8px!important}.pf-list-credit{overflow:visible!important;flex-wrap:wrap!important;max-height:none!important}}
+@media (max-width:640px){[data-x-volwrap]{display:none!important}[data-x-custom]>div{flex-wrap:nowrap!important;gap:8px!important;padding:6px 10px!important}[data-x-play]{width:38px!important;height:38px!important;font-size:15px!important}[data-x-seek]{min-width:56px!important}[data-x-time]{font-size:12.5px!important}}
+@media (max-width:640px){[data-x-pager] button{font-size:13.5px!important;padding:6px 13px!important;min-width:34px!important}}
+@media (max-width:640px){body{padding:20px 10px 44px}}
+.x-item-wrap{display:contents}
+[data-x-layout="list"] .x-v-grid{display:none!important}
+[data-x-layout="grid"] .x-v-list{display:none!important}

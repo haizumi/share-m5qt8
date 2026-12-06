@@ -1,0 +1,280 @@
+(function(){
+"use strict";
+function qsa(root, sel){ return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+function fmt(sec){ if(!isFinite(sec)||sec<0) sec=0; var m=Math.floor(sec/60), s=Math.floor(sec%60); return m+":"+(s<10?"0":"")+s; }
+function copyText(text, done){
+  function fallback(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      var ok=false;
+      try{ ok=document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta);
+      done(ok);
+    }catch(e){ done(false); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback); }
+  else fallback();
+}
+// メディアストアの解決（第14段）：本体側の x-media:<token> 参照を、ストアに
+// 1回だけ保持した data URI へ読み替える。ストアに無い参照（埋め込みに失敗した
+// メディアはそもそもトークン参照化されずアプリ内URLのまま残る）はそのまま返す。
+var XMS = window.__X_MEDIA_STORE__ || {};
+function xmResolve(ref){
+  if(typeof ref === "string" && ref.indexOf("x-media:") === 0){
+    var uri = XMS[ref.slice(8)];
+    if(uri) return uri;
+  }
+  return ref;
+}
+// 画像とリンクは読み込み直後に一括で実データへ差し替える（リスト／グリッドの
+// 両DOMに同じ画像があっても、飛ばす先はストアの1件だけ）。
+qsa(document, "img").forEach(function(img){
+  var s = img.getAttribute("src") || "";
+  if(s.indexOf("x-media:") === 0){ var u = xmResolve(s); if(u !== s) img.setAttribute("src", u); }
+});
+qsa(document, "a").forEach(function(a){
+  var h = a.getAttribute("href") || "";
+  if(h.indexOf("x-media:") === 0){ var u = xmResolve(h); if(u !== h) a.setAttribute("href", u); }
+});
+qsa(document, "[data-x-mail]").forEach(function(btn){
+  var addr=btn.getAttribute("data-x-mail")||"";
+  var orig=btn.textContent;
+  btn.addEventListener("click", function(){
+    copyText(addr, function(ok){
+      if(!ok) return;
+      btn.textContent="コピーしました";
+      window.setTimeout(function(){ btn.textContent=orig; }, 2000);
+    });
+  });
+});
+var audios=[];
+qsa(document, "[data-x-audio]").forEach(function(wrap){
+  var el=wrap.querySelector("audio");
+  var custom=wrap.querySelector("[data-x-custom]");
+  var toggle=wrap.querySelector("[data-x-play]");
+  var seek=wrap.querySelector("[data-x-seek]");
+  var vol=wrap.querySelector("[data-x-vol]");
+  var time=wrap.querySelector("[data-x-time]");
+  var err=wrap.querySelector("[data-x-err]");
+  if(!el||!toggle||!custom) return;
+  el.removeAttribute("controls");
+  custom.hidden=false;
+  // src が x-media: 参照ならメディアストアの data URI へ解決し、要素にも
+  // 戻しておく（preload="metadata" の時間表示を従来どおり先に成立させるため）。
+  var src=xmResolve(el.getAttribute("src")||"");
+  if(src && el.getAttribute("src")!==src) el.setAttribute("src", src);
+  var title=wrap.getAttribute("data-x-title")||"音源";
+  var started=false, usingBlob=false, blobTried=false;
+  audios.push(el);
+  function setIcon(){ toggle.textContent=el.paused?"▶":"❚❚"; toggle.setAttribute("aria-label", (el.paused?"再生：":"一時停止：")+title); }
+  function showErr(){ if(err) err.style.display="block"; }
+  el.addEventListener("loadedmetadata", function(){ if(seek) seek.max=el.duration||0; if(time) time.textContent=fmt(el.currentTime)+" / "+fmt(el.duration||0); });
+  el.addEventListener("timeupdate", function(){ if(seek && document.activeElement!==seek) seek.value=el.currentTime; if(time) time.textContent=fmt(el.currentTime)+" / "+fmt(el.duration||0); });
+  el.addEventListener("play", function(){ audios.forEach(function(o){ if(o!==el && !o.paused){ try{ o.pause(); }catch(e){} } }); setIcon(); });
+  el.addEventListener("pause", setIcon);
+  el.addEventListener("ended", setIcon);
+  el.addEventListener("error", function(){ if(usingBlob){ usingBlob=false; el.src=src; return; } if(started) showErr(); });
+  if(seek) seek.addEventListener("input", function(){ var v=Number(seek.value); try{ el.currentTime=v; }catch(e){} if(time) time.textContent=fmt(v)+" / "+fmt(el.duration||0); });
+  if(vol) vol.addEventListener("input", function(){ el.volume=Number(vol.value); });
+  toggle.addEventListener("click", function(){
+    if(!el.paused){ el.pause(); return; }
+    audios.forEach(function(o){ if(o!==el && !o.paused){ try{ o.pause(); }catch(e){} } });
+    started=true;
+    function playDirect(){
+      el.play().then(function(){}, function(){
+        if(usingBlob){ usingBlob=false; el.src=src; window.setTimeout(function(){ el.play().then(function(){}, showErr); }, 60); }
+        else showErr();
+      });
+    }
+    if(!blobTried && src){
+      blobTried=true;
+      fetch(src).then(function(r){ if(!r.ok) throw new Error("fetch failed"); return r.blob(); }).then(function(bl){
+        var typed=(bl.type && bl.type.indexOf("audio/")===0) ? bl : new Blob([bl], { type: "audio/mpeg" });
+        usingBlob=true;
+        el.src=URL.createObjectURL(typed);
+        playDirect();
+      }).catch(function(){ playDirect(); });
+    } else playDirect();
+  });
+  setIcon();
+});
+var videoOverlay=null, videoEl=null, videoNote=null, videoTitle=null, videoExtLink=null, videoObjUrl="";
+function ensureVideoOverlay(){
+  if(videoOverlay) return;
+  videoOverlay=document.createElement("div");
+  videoOverlay.setAttribute("role", "dialog");
+  videoOverlay.setAttribute("aria-modal", "true");
+  videoOverlay.style.cssText="position:fixed;inset:0;z-index:90;background:rgba(10,10,12,.9);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:12px;";
+  videoEl=document.createElement("video");
+  videoEl.setAttribute("controls", "");
+  videoEl.setAttribute("playsinline", "");
+  videoEl.style.cssText="width:100%;max-width:880px;max-height:76vh;border-radius:10px;background:#000;";
+  videoNote=document.createElement("p");
+  videoNote.style.cssText="color:#d1d5db;font-size:13.5px;text-align:center;margin:0;max-width:720px;display:none;";
+  videoTitle=document.createElement("p");
+  videoTitle.style.cssText="color:#f3f4f6;font-size:15px;font-weight:700;text-align:center;margin:0;max-width:720px;display:none;";
+  videoExtLink=document.createElement("a");
+  videoExtLink.target="_blank";
+  videoExtLink.rel="noreferrer";
+  videoExtLink.style.cssText="color:#d1d5db;font-size:13.5px;text-decoration:underline;display:none;";
+  var closeBtn=document.createElement("button");
+  closeBtn.type="button";
+  closeBtn.textContent="閉じる";
+  closeBtn.setAttribute("aria-label", "動画の再生を閉じる");
+  closeBtn.style.cssText="background:#fff;color:#111;border:none;border-radius:999px;padding:10px 22px;font-weight:800;font-size:15px;cursor:pointer;";
+  closeBtn.addEventListener("click", closeVideoOverlay);
+  videoOverlay.appendChild(videoEl);
+  videoOverlay.appendChild(videoNote);
+  videoOverlay.appendChild(videoTitle);
+  videoOverlay.appendChild(videoExtLink);
+  videoOverlay.appendChild(closeBtn);
+  videoOverlay.addEventListener("click", function(e){ if(e.target===videoOverlay) closeVideoOverlay(); });
+  document.body.appendChild(videoOverlay);
+}
+function closeVideoOverlay(){
+  if(!videoOverlay) return;
+  try{ videoEl.pause(); }catch(e){}
+  videoOverlay.style.display="none";
+  if(videoObjUrl){ try{ URL.revokeObjectURL(videoObjUrl); }catch(e){} videoObjUrl=""; }
+}
+function openVideoOverlay(src, label, direct){
+  ensureVideoOverlay();
+  videoOverlay.setAttribute("aria-label", label||"動画");
+  videoEl.setAttribute("aria-label", label||"動画");
+  videoEl.style.display="";
+  videoNote.style.display="none";
+  videoTitle.style.display="none";
+  videoExtLink.style.display="none";
+  videoOverlay.style.display="flex";
+  if(direct){ videoEl.src=src; videoEl.play().then(function(){}, function(){}); return; }
+  // 埋め込み済み動画（data URI）はページ内プレイヤーで再生する。以前は fetch 後に
+  // window.open で別タブを開いていたが、非同期の window.open はブラウザに止められ、
+  // 開いたタブが about:blank のままになるため、この形に変えた。
+  fetch(src).then(function(r){ if(!r.ok) throw new Error("fetch failed"); return r.blob(); }).then(function(bl){
+    videoObjUrl=URL.createObjectURL(bl);
+    videoEl.src=videoObjUrl;
+    videoEl.play().then(function(){}, function(){});
+  }).catch(function(){
+    videoEl.src=src;
+    videoEl.play().then(function(){}, function(){});
+  });
+}
+// リンク動画（YouTube／Vimeo等のページURL）はオーバーレイを経由せず、クリックの
+// その場で元のサービスを別タブで開く（プレビュー側と同じ振り分け）。埋め込み
+// プレイヤーは Muse の入れ子環境で真っ黒になることが実機で確定しており、
+// オーバーレイ内のカードを挟む二段構えも利用者の指摘でやめた。クリックハンドラ内の
+// 同期的な window.open なので、ポップアップ制御で about:blank になることもない。
+// オーバーレイで再生するのは、埋め込み済み動画（data URI）と動画ファイルのURLだけ。
+function routeVideo(src, label){
+  if(!src) return;
+  if(src.indexOf("data:")===0){ openVideoOverlay(src, label, false); return; }
+  if(/.(mp4|webm|mov|m4v)([?#]|$)/i.test(src)){ openVideoOverlay(src, label, true); return; }
+  window.open(src, "_blank", "noopener");
+}
+qsa(document, "[data-x-video]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    // data-x-video が x-media: 参照ならクリック時にメディアストアから解決する
+    routeVideo(xmResolve(btn.getAttribute("data-x-video")||""), btn.getAttribute("aria-label")||"動画");
+  });
+});
+// ポートフォリオのサムネイル（data-x-video-link）は通常リンク（target=_blank）のまま
+// クリックさせ、元のサービスを直接開く。以前は YouTube 等だけ横取りしてオーバーレイの
+// カードを出していたが、リンク動画はオーバーレイを経由しない方針に揃えた。
+qsa(document, "[data-x-block]").forEach(function(root){
+  var kind=root.getAttribute("data-x-block")||"";
+  var label=root.getAttribute("data-x-label")||"一覧";
+  var accent=root.getAttribute("data-x-accent")||"#2563eb";
+  var onAcc=root.getAttribute("data-x-onaccent")||"#ffffff";
+  var state={ tab:"", page:0, perPage:6, layout:root.getAttribute("data-x-layout")||"list", cols:Number(root.getAttribute("data-x-cols")||3) };
+  var items=qsa(root, "[data-x-item]");
+  var groups=qsa(root, "[data-x-group]");
+  var pager=root.querySelector("[data-x-pager]");
+  var lists=qsa(root, "[data-x-items]");
+  groups.forEach(function(g){ g.setAttribute("data-x-disp", g.style.display||""); });
+  qsa(root, "[data-x-controls]").forEach(function(c){ c.hidden=false; });
+  qsa(root, "[data-x-head]").forEach(function(h){ h.style.display="none"; });
+  function chipStyle(btn, on){ btn.style.background=on?accent:"#fff"; btn.style.color=on?onAcc:"#1c1c1e"; btn.setAttribute("aria-selected", on?"true":"false"); }
+  function barBtnStyle(btn, on){ btn.style.background=on?accent:"#fff"; btn.style.color=on?onAcc:"#1c1c1e"; btn.setAttribute("aria-pressed", on?"true":"false"); }
+  function filtered(){
+    return items.filter(function(it){
+      if(!state.tab) return true;
+      if(kind==="portfolio-genre") return (it.getAttribute("data-x-genre")||"")===state.tab;
+      if(kind==="portfolio-tags"||kind==="embedGallery") return (it.getAttribute("data-x-tags")||"").split(",").indexOf(state.tab)>=0;
+      if(kind==="audioList") return (it.getAttribute("data-x-cat")||"")===state.tab;
+      return true;
+    });
+  }
+  function applyLayout(){
+    root.setAttribute("data-x-layout", state.layout);
+    lists.forEach(function(l){ l.style.gridTemplateColumns=state.layout==="grid" ? "repeat("+state.cols+",1fr)" : ""; if(state.layout==="grid") l.setAttribute("data-cols", state.cols); else l.removeAttribute("data-cols"); });
+    qsa(root, "[data-x-layout-btn]").forEach(function(b){ barBtnStyle(b, b.getAttribute("data-x-layout-btn")===state.layout); });
+    qsa(root, "[data-x-cols-btn]").forEach(function(b){ barBtnStyle(b, Number(b.getAttribute("data-x-cols-btn"))===state.cols); });
+    qsa(root, "[data-x-cols-group]").forEach(function(g){ g.style.display=state.layout==="grid" ? "flex" : "none"; });
+  }
+  function renderPager(total, totalPages, shownCount){
+    if(!pager) return;
+    if(totalPages<=1){ pager.hidden=true; pager.innerHTML=""; return; }
+    pager.hidden=false;
+    var cur=state.page;
+    var nums=[];
+    if(totalPages<=7){ for(var i=0;i<totalPages;i++) nums.push(i); }
+    else{
+      var keep={}, prev=-2;
+      [0, totalPages-1, cur-1, cur, cur+1].forEach(function(p){ if(p>=0 && p<totalPages) keep[p]=1; });
+      Object.keys(keep).map(Number).sort(function(a,b){ return a-b; }).forEach(function(p){ if(p-prev>1) nums.push(-1); nums.push(p); prev=p; });
+    }
+    var base="border-radius:999px;font-weight:700;font-size:14.5px;border:1px solid "+accent+";cursor:pointer;";
+    var html='<div style="display:flex;flex-direction:column;align-items:center;gap:8px">';
+    html+='<div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap">';
+    html+='<button type="button" data-x-page="'+(cur-1)+'" '+(cur<=0?"disabled":"")+' aria-label="'+label+'の前のページ" style="'+base+'padding:7px 18px;background:#fff;color:#1c1c1e;opacity:'+(cur<=0?0.4:1)+'">← 前へ</button>';
+    nums.forEach(function(p){
+      if(p<0) html+='<span aria-hidden="true" style="font-size:14px;color:#888;padding:0 2px">…</span>';
+      else html+='<button type="button" data-x-page="'+p+'" aria-label="'+label+'の'+(p+1)+'ページ目へ" '+(p===cur?'aria-current="page"':"")+' style="'+base+'min-width:38px;padding:7px 10px;background:'+(p===cur?accent:"#fff")+';color:'+(p===cur?onAcc:"#1c1c1e")+'">'+(p+1)+'</button>';
+    });
+    html+='<button type="button" data-x-page="'+(cur+1)+'" '+(cur>=totalPages-1?"disabled":"")+' aria-label="'+label+'の次のページ" style="'+base+'padding:7px 18px;background:#fff;color:#1c1c1e;opacity:'+(cur>=totalPages-1?0.4:1)+'">次へ →</button>';
+    html+='</div>';
+    var range=state.perPage>0 && total>0 ? "・"+(cur*state.perPage+1)+"〜"+(cur*state.perPage+shownCount)+"件目" : "";
+    html+='<span style="font-size:13.5px;font-weight:600;color:#666;text-align:center">'+(cur+1)+' / '+totalPages+' ページ（全'+total+'件'+range+'）</span>';
+    html+='</div>';
+    pager.innerHTML=html;
+    qsa(pager, "[data-x-page]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var p=Number(b.getAttribute("data-x-page"));
+        if(p<0 || p>=totalPages) return;
+        state.page=p; apply();
+        var t=root.querySelector("[data-x-items]");
+        if(t && t.scrollIntoView) t.scrollIntoView();
+      });
+    });
+  }
+  function apply(){
+    var f=filtered();
+    var totalPages=state.perPage>0 ? Math.max(1, Math.ceil(f.length/state.perPage)) : 1;
+    if(state.page>totalPages-1) state.page=totalPages-1;
+    if(state.page<0) state.page=0;
+    var start=state.perPage>0 ? state.page*state.perPage : 0;
+    var end=state.perPage>0 ? start+state.perPage : f.length;
+    var visible=f.slice(start, end);
+    items.forEach(function(it){ it.style.display=visible.indexOf(it)>=0 ? "" : "none"; });
+    groups.forEach(function(g){
+      var any=qsa(g, "[data-x-item]").some(function(it){ return visible.indexOf(it)>=0; });
+      g.style.display=any ? (g.getAttribute("data-x-disp")||"") : "none";
+    });
+    renderPager(f.length, totalPages, visible.length);
+  }
+  qsa(root, "[data-x-tab]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.tab=b.getAttribute("data-x-tab")||""; state.page=0;
+      qsa(root, "[data-x-tab]").forEach(function(x){ chipStyle(x, x===b); });
+      apply();
+    });
+  });
+  qsa(root, "[data-x-layout-btn]").forEach(function(b){ b.addEventListener("click", function(){ state.layout=b.getAttribute("data-x-layout-btn")||"list"; state.page=0; applyLayout(); apply(); }); });
+  qsa(root, "[data-x-cols-btn]").forEach(function(b){ b.addEventListener("click", function(){ state.cols=Number(b.getAttribute("data-x-cols-btn"))||3; applyLayout(); }); });
+  qsa(root, "[data-x-perpage]").forEach(function(sel){ sel.addEventListener("change", function(){ state.perPage=Number(sel.value); state.page=0; apply(); }); });
+  applyLayout();
+  apply();
+});
+})();
