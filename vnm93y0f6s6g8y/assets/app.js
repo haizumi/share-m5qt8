@@ -243,12 +243,77 @@ qsa(document, "[data-x-yt]").forEach(function(el){
     openYtOverlay(el.getAttribute("data-x-yt")||"", el.getAttribute("data-x-yt-page")||"", el.getAttribute("data-x-yt-title")||"");
   });
 });
-document.addEventListener("keydown", function(e){
-  if(e.key==="Escape"){ closeYtOverlay(); closeVideoOverlay(); }
+// bilibili動画（data-x-bili 属性を持つサムネイル／ボタン）は、YouTube版と同型の
+// オーバーレイで bilibili 公式埋め込みプレイヤー（player.bilibili.com）を開く。
+// 要素の href 自体は bilibili のページのままにしてあり、JSが効かない環境では
+// 従来どおり別タブで bilibili が開く。bilibili 側の制限で埋め込みが拒否される
+// 動画がありうるため、オーバーレイ内にも「bilibiliで見る」リンクを必ず置く。
+// 閉じる手段は閉じるボタン／背景クリック／Esc キーの3つ（YouTube版と同じ）。
+var biliOverlay=null, biliFrame=null, biliTitleEl=null, biliLinkEl=null;
+function ensureBiliOverlay(){
+  if(biliOverlay) return;
+  biliOverlay=document.createElement("div");
+  biliOverlay.setAttribute("role", "dialog");
+  biliOverlay.setAttribute("aria-modal", "true");
+  biliOverlay.style.cssText="position:fixed;inset:0;z-index:95;background:rgba(10,10,12,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:12px;";
+  var frameWrap=document.createElement("div");
+  frameWrap.style.cssText="width:100%;max-width:880px;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;";
+  biliFrame=document.createElement("iframe");
+  biliFrame.style.cssText="width:100%;height:100%;border:0;display:block;";
+  biliFrame.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
+  biliFrame.setAttribute("allowfullscreen", "");
+  biliFrame.setAttribute("title", "bilibili動画プレイヤー");
+  frameWrap.appendChild(biliFrame);
+  biliTitleEl=document.createElement("p");
+  biliTitleEl.style.cssText="color:#f3f4f6;font-size:15px;font-weight:700;text-align:center;margin:0;max-width:720px;display:none;";
+  var row=document.createElement("div");
+  row.style.cssText="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;";
+  biliLinkEl=document.createElement("a");
+  biliLinkEl.target="_blank";
+  biliLinkEl.rel="noreferrer";
+  biliLinkEl.textContent="bilibiliで見る";
+  biliLinkEl.style.cssText="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px;text-decoration:none;";
+  var closeBtn=document.createElement("button");
+  closeBtn.type="button";
+  closeBtn.textContent="閉じる";
+  closeBtn.setAttribute("aria-label", "動画の再生を閉じる");
+  closeBtn.style.cssText="background:#fff;color:#111;border:none;border-radius:999px;padding:10px 22px;font-weight:800;font-size:15px;cursor:pointer;";
+  closeBtn.addEventListener("click", closeBiliOverlay);
+  row.appendChild(biliLinkEl);
+  row.appendChild(closeBtn);
+  biliOverlay.appendChild(frameWrap);
+  biliOverlay.appendChild(biliTitleEl);
+  biliOverlay.appendChild(row);
+  biliOverlay.addEventListener("click", function(e){ if(e.target===biliOverlay) closeBiliOverlay(); });
+  document.body.appendChild(biliOverlay);
+}
+function closeBiliOverlay(){
+  if(!biliOverlay) return;
+  biliOverlay.style.display="none";
+  biliFrame.src="";
+}
+function openBiliOverlay(bvid, page, title){
+  if(!bvid) return;
+  ensureBiliOverlay();
+  biliOverlay.setAttribute("aria-label", title||"bilibili動画");
+  biliFrame.src="https://player.bilibili.com/player.html?bvid="+bvid+"&autoplay=1";
+  biliLinkEl.href=page||("https://www.bilibili.com/video/"+bvid+"/");
+  if(title){ biliTitleEl.textContent=title; biliTitleEl.style.display=""; } else { biliTitleEl.style.display="none"; }
+  biliOverlay.style.display="flex";
+}
+qsa(document, "[data-x-bili]").forEach(function(el){
+  el.addEventListener("click", function(e){
+    e.preventDefault();
+    openBiliOverlay(el.getAttribute("data-x-bili")||"", el.getAttribute("data-x-bili-page")||"", el.getAttribute("data-x-bili-title")||"");
+  });
 });
-// ポートフォリオのサムネイルのうち YouTube 以外のリンク（data-x-video-link）は
+document.addEventListener("keydown", function(e){
+  if(e.key==="Escape"){ closeYtOverlay(); closeBiliOverlay(); closeVideoOverlay(); }
+});
+// ポートフォリオのサムネイルのうち YouTube／bilibili 以外のリンク（data-x-video-link）は
 // 通常リンク（target=_blank）のままクリックさせ、元のサービスを直接開く。
-// YouTube のサムネイルは data-x-yt 属性で上のオーバーレイに振り分ける。
+// YouTube のサムネイルは data-x-yt 属性、bilibili は data-x-bili 属性で
+// それぞれのオーバーレイに振り分ける。
 qsa(document, "[data-x-block]").forEach(function(root){
   var kind=root.getAttribute("data-x-block")||"";
   var label=root.getAttribute("data-x-label")||"一覧";
