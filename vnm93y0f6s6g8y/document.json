@@ -1,0 +1,1294 @@
+{
+  "title": "WORKS",
+  "category": "実績・ポートフォリオ",
+  "status": "下書き",
+  "template": "external",
+  "blocks": [
+    {
+      "id": "sc008",
+      "type": "heading",
+      "level": 1,
+      "text": "ABOUT"
+    },
+    {
+      "id": "sc010",
+      "type": "paragraph",
+      "text": "HighLight Tokyo合同会社が運営する音楽制作プロダクションです。\nさまざまなコンテンツに合わせた楽曲を、案件ごとに所属クリエイターを編成して制作します。"
+    },
+    {
+      "id": "sc031",
+      "type": "table",
+      "headers": [
+        "項目",
+        "内容"
+      ],
+      "rows": [
+        [
+          "事業名",
+          "音楽制作プロダクション アラズヨ"
+        ],
+        [
+          "英名",
+          "Music Production Studio ARAZUYO"
+        ],
+        [
+          "事業内容",
+          "音楽制作／自社IPの企画・運営"
+        ],
+        [
+          "運営元",
+          "HighLight Tokyo合同会社"
+        ],
+        [
+          "英名",
+          "HighLight Tokyo LLC."
+        ],
+        [
+          "代表者",
+          "ハイズミ（アラズヨ）／長谷 晋吾（HighLight Tokyo合同会社）"
+        ]
+      ],
+      "footnote": ""
+    },
+    {
+      "id": "cm1v8pymwvn6loy",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "level": 1,
+      "text": "SERVICE"
+    },
+    {
+      "id": "19qn7dqmwvncng2",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "level": 2,
+      "text": "WHAT WE DO"
+    },
+    {
+      "id": "sc026",
+      "type": "cards",
+      "items": [
+        {
+          "title": "楽曲制作・提供",
+          "body": "オリジナル楽曲の作曲・編曲・作詞。VTuberのオリジナル曲、アーティストのシングル／アルバム収録曲など。"
+        },
+        {
+          "title": "ゲーム音楽・BGM",
+          "body": "タイトル画面から戦闘・イベントシーンまで、世界観に合わせたBGMとテーマソングの制作。"
+        },
+        {
+          "title": "アレンジ・リミックス",
+          "body": "既存曲のアレンジ、カバー音源の制作、ライブ用アレンジなど。原曲の良さを残して新しい顔に。"
+        },
+        {
+          "title": "ミックス／マスタリング",
+          "body": "歌ってみた・配信音源から商用リリースまで。配信プラットフォーム向けの最終調整まで対応。"
+        }
+      ]
+    },
+    {
+      "id": "howtoorder01",
+      "type": "heading",
+      "level": 2,
+      "text": "HOW TO ORDER"
+    },
+    {
+      "id": "sc034",
+      "type": "stepsDetail",
+      "items": [
+        {
+          "title": "ヒアリング",
+          "body": "用途・イメージ・納期・予算感を伺い、進め方をご提案します。",
+          "note": "",
+          "tabs": []
+        },
+        {
+          "title": "制作・デモ確認",
+          "body": "担当クリエイターを編成して制作。デモ段階で方向性を確認します。",
+          "note": "",
+          "tabs": []
+        },
+        {
+          "title": "修正・仕上げ",
+          "body": "フィードバックを反映し、ミックス／マスタリングまで仕上げます。",
+          "note": "",
+          "tabs": []
+        },
+        {
+          "title": "納品",
+          "body": "指定フォーマットで納品。公開後のサポートもご相談ください。",
+          "note": "",
+          "tabs": []
+        }
+      ]
+    },
+    {
+      "id": "sc011",
+      "type": "heading",
+      "level": 1,
+      "text": "WORKS"
+    },
+    {
+      "id": "t2gf3e3mwvbtpdl",
+      "type": "notice",
+      "accent": "",
+      "bg": "",
+      "tone": "info",
+      "text": "ジャンルごとのタブで作品を切り替えられます。サムネイルを押すと動画ページが開きます"
+    },
+    {
+      "id": "sc016",
+      "type": "portfolio",
+      "items": [
+        {
+          "src": "https://i.ytimg.com/vi/riCobDuqlKo/mqdefault.jpg",
+          "blobKey": "",
+          "title": "Unraveling Love ～少しの勇気～",
+          "category": "アニメ",
+          "year": "",
+          "body": "アニメ『名探偵コナン』オープニングテーマ",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=riCobDuqlKo"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "作曲"
+          ],
+          "artist": "倉木麻衣",
+          "clickAction": "auto",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "./blobs/dXBsb2Fkcy81cW5sdjFxbXd2cmhkNDcuanBn",
+          "blobKey": "uploads/5qnlv1qmwvrhd47.jpg",
+          "title": "終焉のフィナーレ",
+          "category": "ゲーム",
+          "year": "",
+          "body": "ゲーム『永生之庭』日本語テーマソング",
+          "credit": "海外案件",
+          "links": [
+            {
+              "label": "bilibiliで開く",
+              "url": "https://www.bilibili.com/ja/video/BV1XMrhBkEfX/"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "楽曲制作",
+            "コーラス"
+          ],
+          "artist": "苦茶／Kucya",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/S5Y5SLCJ1WI/mqdefault.jpg",
+          "blobKey": "",
+          "title": "Welcome☆Greeny night",
+          "category": "VTuber",
+          "year": "",
+          "body": "ANYCOLOR株式会社／にじさんじ",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=S5Y5SLCJ1WI"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "作曲",
+            "編曲"
+          ],
+          "artist": "緑仙",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/zcc_O2UtZBI/mqdefault.jpg",
+          "blobKey": "",
+          "title": "Eternity Bright",
+          "category": "VTuber",
+          "year": "",
+          "body": "カバー株式会社／hololive",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=zcc_O2UtZBI"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "作曲",
+            "編曲"
+          ],
+          "artist": "AZKi",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/Ws8d-FkVThc/mqdefault.jpg",
+          "blobKey": "",
+          "title": "TRI-ANGLE DRIVE",
+          "category": "VTuber",
+          "year": "",
+          "body": "バンダイナムコエンターテインメント／PROJECT IM@S",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=Ws8d-FkVThc"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "作曲",
+            "編曲"
+          ],
+          "artist": "vα-liv",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/HAPTpgKkjr4/mqdefault.jpg",
+          "blobKey": "",
+          "title": "ブレーカーシティ",
+          "category": "VTuber",
+          "year": "",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=HAPTpgKkjr4"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "作曲",
+            "編曲"
+          ],
+          "artist": "HAMA feat. Marpril",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/1h2lJLXlw0c/mqdefault.jpg",
+          "blobKey": "",
+          "title": "Diary",
+          "category": "VTuber",
+          "year": "",
+          "body": "株式会社mikai／Re:AcT",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=1h2lJLXlw0c"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "楽曲制作"
+          ],
+          "artist": "獅子神レオナ",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/TN9Vdpzu2vI/mqdefault.jpg",
+          "blobKey": "",
+          "title": "カインド・ブルー",
+          "category": "VTuber",
+          "year": "",
+          "body": "NynChord Production",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=TN9Vdpzu2vI"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "作曲",
+            "編曲"
+          ],
+          "artist": "氷晶もね",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/cezzoJidbHw/mqdefault.jpg",
+          "blobKey": "",
+          "title": "Scarlet∞Embrace",
+          "category": "VTuber",
+          "year": "",
+          "body": "「3Dお披露目LIVEプロジェクト」提供曲",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=cezzoJidbHw"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "楽曲制作"
+          ],
+          "artist": "神白ニア",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/j1idxoJFzwU/mqdefault.jpg",
+          "blobKey": "",
+          "title": "Color of life",
+          "category": "VTuber",
+          "year": "",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=j1idxoJFzwU"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "楽曲制作"
+          ],
+          "artist": "千草はな",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/hnur5Ne5EsA/mqdefault.jpg",
+          "blobKey": "",
+          "title": "愛してるじゃ足りないもん！",
+          "category": "アイドル",
+          "year": "",
+          "body": "7th Full Album「放課後アーカイブ」収録曲",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=hnur5Ne5EsA"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "作曲"
+          ],
+          "artist": "いれいす",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/XN4IE0q2H88/mqdefault.jpg",
+          "blobKey": "",
+          "title": "らぶめろでぃ",
+          "category": "アイドル",
+          "year": "",
+          "body": "株式会社imaginate",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=XN4IE0q2H88"
+            }
+          ],
+          "tags": "ボーカル楽曲",
+          "roles": [
+            "作曲",
+            "編曲"
+          ],
+          "artist": "夜光性アミューズ",
+          "genre": "ボーカル楽曲"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/af6kThI2Olk/hqdefault.jpg",
+          "blobKey": "",
+          "title": "Do or Die",
+          "category": "プロデュース",
+          "year": "",
+          "body": "『サイバーパンク2077：仮初めの自由』収録曲",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=af6kThI2Olk"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "楽曲制作",
+            "歌唱"
+          ],
+          "artist": "NoWorld",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/SlFTcIbTGWc/hqdefault.jpg",
+          "blobKey": "",
+          "title": "meLIE",
+          "category": "プロデュース",
+          "year": "",
+          "body": "『音楽的同位体 星界』楽曲コンテスト ヰ世界情緒賞受賞",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=SlFTcIbTGWc"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "楽曲制作",
+            "歌唱"
+          ],
+          "artist": "NoWorld",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/WDfgKSGPSQ4/mqdefault.jpg",
+          "blobKey": "",
+          "title": "Another Rain",
+          "category": "プロデュース",
+          "year": "",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=WDfgKSGPSQ4"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "楽曲制作",
+            "歌唱"
+          ],
+          "artist": "NoWorld",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/7LR5kDF4z84/mqdefault.jpg",
+          "blobKey": "",
+          "title": "Rain",
+          "category": "プロデュース",
+          "year": "",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=7LR5kDF4z84"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "楽曲制作",
+            "歌唱"
+          ],
+          "artist": "NoWorld",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/QiPY_5Pf8xk/mqdefault.jpg",
+          "blobKey": "",
+          "title": "MYOB",
+          "category": "プロデュース",
+          "year": "",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=QiPY_5Pf8xk"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "楽曲制作",
+            "歌唱"
+          ],
+          "artist": "NoWorld",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/SHbVIM9WtdQ/mqdefault.jpg",
+          "blobKey": "",
+          "title": "UnControllable",
+          "category": "プロデュース",
+          "year": "",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=SHbVIM9WtdQ"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "楽曲制作",
+            "歌唱"
+          ],
+          "artist": "NoWorld",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/CG7i9RtHNSw/mqdefault.jpg",
+          "blobKey": "",
+          "title": "undo:loID",
+          "category": "プロデュース",
+          "year": "",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=CG7i9RtHNSw"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "楽曲制作"
+          ],
+          "artist": "NoWorld",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/1GUhYc_arYc/mqdefault.jpg",
+          "blobKey": "",
+          "title": "セイノカクリツ",
+          "category": "プロデュース",
+          "year": "",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=1GUhYc_arYc"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "楽曲制作"
+          ],
+          "artist": "NoWorld",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "./blobs/dXBsb2Fkcy81NDE3ZHBtbXd2d2I5ZTEucG5n",
+          "blobKey": "uploads/5417dpmmwvwb9e1.png",
+          "title": "∀NGEL!exe",
+          "category": "ゲーム",
+          "year": "",
+          "body": "フリーゲーム『エンジェル（推し）は今日、引退した』\nオープニングテーマ",
+          "credit": "",
+          "links": [
+            {
+              "label": "動画を見る",
+              "url": "https://"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "楽曲制作",
+            "調声"
+          ],
+          "artist": "星界",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "./blobs/dXBsb2Fkcy9sZmFhazBibXd3MGg1ejgucG5n",
+          "blobKey": "uploads/lfaak0bmww0h5z8.png",
+          "title": "あなたが天使じゃなくても",
+          "category": "ゲーム",
+          "year": "",
+          "body": "フリーゲーム『エンジェル（推し）は今日、引退した』\nエンディングテーマ",
+          "credit": "",
+          "links": [
+            {
+              "label": "動画を見る",
+              "url": "https://"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "楽曲制作",
+            "調声"
+          ],
+          "artist": "星界",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/0KlnXCGWClc/mqdefault.jpg",
+          "blobKey": "",
+          "title": "ヰ世界の宝石譚",
+          "category": "プロデュース",
+          "year": "カバー",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=0KlnXCGWClc"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "ピアノアレンジ",
+            "歌唱"
+          ],
+          "artist": "NoiR",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/R_S1G-5Nauw/mqdefault.jpg",
+          "blobKey": "",
+          "title": "キミの記憶",
+          "category": "プロデュース",
+          "year": "",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=R_S1G-5Nauw"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "ピアノアレンジ",
+            "歌唱"
+          ],
+          "artist": "NoiR",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/fboWUSc_kk4/mqdefault.jpg",
+          "blobKey": "",
+          "title": "ECHO",
+          "category": "プロデュース",
+          "year": "カバー",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=fboWUSc_kk4"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "歌唱"
+          ],
+          "artist": "NoiR",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/xIbmLCS41p8/mqdefault.jpg",
+          "blobKey": "",
+          "title": "I Really Want To Stay At Your House",
+          "category": "プロデュース",
+          "year": "カバー",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=xIbmLCS41p8"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "アレンジ",
+            "意訳",
+            "歌唱"
+          ],
+          "artist": "NoiR",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/vjSFPnlCMgw/mqdefault.jpg",
+          "blobKey": "",
+          "title": "お呪い",
+          "category": "プロデュース",
+          "year": "カバー",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=vjSFPnlCMgw"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "ピアノアレンジ",
+            "歌唱"
+          ],
+          "artist": "NoiR",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/UGkykEXaN60/mqdefault.jpg",
+          "blobKey": "",
+          "title": "Red:birthmark",
+          "category": "プロデュース",
+          "year": "カバー",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=UGkykEXaN60"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "ピアノアレンジ",
+            "歌唱"
+          ],
+          "artist": "NoiR",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/qD8s8_iycZk/mqdefault.jpg",
+          "blobKey": "",
+          "title": "slash",
+          "category": "プロデュース",
+          "year": "カバー",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=qD8s8_iycZk"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "ピアノアレンジ",
+            "歌唱"
+          ],
+          "artist": "NoiR",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/4DSOJWRvAqY/mqdefault.jpg",
+          "blobKey": "",
+          "title": "M八七",
+          "category": "プロデュース",
+          "year": "カバー",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=4DSOJWRvAqY"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "ピアノアレンジ",
+            "歌唱"
+          ],
+          "artist": "NoiR",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/HHv3-jE7WD0/mqdefault.jpg",
+          "blobKey": "",
+          "title": "裸の勇者",
+          "category": "プロデュース",
+          "year": "カバー",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=HHv3-jE7WD0"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "ピアノアレンジ",
+            "歌唱"
+          ],
+          "artist": "NoiR",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/WeV8vjYHgpc/mqdefault.jpg",
+          "blobKey": "",
+          "title": "すずめ",
+          "category": "プロデュース",
+          "year": "カバー",
+          "body": "",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=WeV8vjYHgpc"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "ピアノアレンジ",
+            "歌唱"
+          ],
+          "artist": "NoiR",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/PrWC6xjsySw/mqdefault.jpg",
+          "blobKey": "",
+          "title": "深淵",
+          "category": "プロデュース",
+          "year": "カバー",
+          "body": "ソーシャルゲーム『ブラック・サージナイト』PR案件",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=PrWC6xjsySw"
+            }
+          ],
+          "tags": "プロデュース",
+          "roles": [
+            "アレンジ",
+            "歌唱"
+          ],
+          "artist": "NoWorld",
+          "genre": "プロデュース"
+        },
+        {
+          "src": "https://i.ytimg.com/vi/Hmllt2kAdbc/mqdefault.jpg",
+          "blobKey": "",
+          "title": "angelic arrow",
+          "category": "ゲーム",
+          "year": "",
+          "body": "音楽ゲーム『Deemo II』収録曲",
+          "credit": "",
+          "links": [
+            {
+              "label": "YouTubeで見る",
+              "url": "https://www.youtube.com/watch?v=Hmllt2kAdbc"
+            }
+          ],
+          "tags": "BGM",
+          "roles": [
+            "編曲"
+          ],
+          "artist": "Cierula",
+          "genre": "BGM"
+        },
+        {
+          "src": "",
+          "blobKey": "",
+          "title": "EGOISM -Rebuild-",
+          "category": "ゲーム",
+          "year": "",
+          "body": "SOUND VOLTEX BOOTH / FLOOR\nリミックスコンテスト採用曲",
+          "credit": "",
+          "links": [
+            {
+              "label": "foriioで見る",
+              "url": "https://foriio.com/HAMA-topground/wk_AUE2mKme6Bjljlaez0IsRCRvjcDqbrPqSD51sWDk2f74uFg0Ow"
+            }
+          ],
+          "tags": "BGM",
+          "roles": [
+            "作曲",
+            "編曲"
+          ],
+          "artist": "Hmt2",
+          "genre": "BGM"
+        }
+      ],
+      "v": 2
+    },
+    {
+      "id": "21njgffmxa9bm97",
+      "type": "portfolioDisplay",
+      "layout": "list",
+      "filterMode": "genreTabs",
+      "genreTabs": [
+        {
+          "label": "ボーカル楽曲"
+        },
+        {
+          "label": "プロデュース"
+        },
+        {
+          "label": "BGM"
+        }
+      ],
+      "cols": "3",
+      "perPage": 6,
+      "v": 1
+    },
+    {
+      "id": "sc019",
+      "type": "heading",
+      "level": 2,
+      "text": "BGMサンプル"
+    },
+    {
+      "id": "fbm0vv6mwvxezd5",
+      "type": "audioList",
+      "accent": "",
+      "bg": "",
+      "displayMode": "tabs",
+      "items": [
+        {
+          "title": "NoWorld ECHO",
+          "category": "ライブ配信",
+          "caption": "ライブ配信向けのBGM",
+          "src": "./blobs/YXVkaW8vZXRvY2gzM213dzVxNGk3Lm1wMw",
+          "blobKey": "audio/etoch33mww5q4i7.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "Neon Desire",
+          "category": "EDM系",
+          "caption": "疾走感のあるEDM。盛り上がる場面に",
+          "src": "./blobs/YXVkaW8vY3V0YnFrYm13dzVyZmQ4Lm1wMw",
+          "blobKey": "audio/cutbqkbmww5rfd8.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "spring sea",
+          "category": "lofi系",
+          "caption": "春の海辺みたいな、ゆるく爽やかなlofi",
+          "src": "./blobs/YXVkaW8vNmF4MmF0MW13dzVzZ2puLm1wMw",
+          "blobKey": "audio/6ax2at1mww5sgjn.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "水底の静寂",
+          "category": "アンビエント系",
+          "caption": "空間を包むアンビエント。静かな場面や探索に",
+          "src": "./blobs/YXVkaW8vd3Q2OTFjbW13dzVzdWhpLm1wMw",
+          "blobKey": "audio/wt691cmmww5suhi.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "漂う霧",
+          "category": "アンビエント系",
+          "caption": "空間を包むアンビエント。静かな場面や探索に",
+          "src": "./blobs/YXVkaW8vZHB3Nnl5Y213dzVzemtwLm1wMw",
+          "blobKey": "audio/dpw6yycmww5szkp.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "眠りの深さ",
+          "category": "アンビエント系",
+          "caption": "空間を包むアンビエント。静かな場面や探索に",
+          "src": "./blobs/YXVkaW8vbmRmN3hhNm13dzV0NHJ0Lm1wMw",
+          "blobKey": "audio/ndf7xa6mww5t4rt.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "夜明け前",
+          "category": "アンビエント系",
+          "caption": "空間を包むアンビエント。静かな場面や探索に",
+          "src": "./blobs/YXVkaW8va3k0cWxqZG13dzV0bnJtLm1wMw",
+          "blobKey": "audio/ky4qljdmww5tnrm.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "NoWorld Ambient (Live)",
+          "category": "アンビエント系",
+          "caption": "空間を包むアンビエント。静かな場面や探索に",
+          "src": "./blobs/YXVkaW8vMng0OW9wcG13dzV1Nml0Lm1wMw",
+          "blobKey": "audio/2x49oppmww5u6it.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "激戦",
+          "category": "オーケストラ系",
+          "caption": "戦闘シーン向けのオーケストラ。約10分の長尺版",
+          "src": "./blobs/YXVkaW8vMTJ5bmE1MG13dzV1aGp5Lm1wMw",
+          "blobKey": "audio/12yna50mww5uhjy.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "ドタバタ・ラブ",
+          "category": "オーケストラ系",
+          "caption": "ラブコメの日常シーンに合う、明るいオーケストラ",
+          "src": "./blobs/YXVkaW8vZjduYXA5OW13dzV1cmhzLm1wMw",
+          "blobKey": "audio/f7nap99mww5urhs.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "忍び寄る影",
+          "category": "オーケストラ系",
+          "caption": "緊張感のある場面向け。不穏な空気のオーケストラ",
+          "src": "./blobs/YXVkaW8vc3Z4am1vZ213dzV2NGw2Lm1wMw",
+          "blobKey": "audio/svxjmogmww5v4l6.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "蒼穹の彼方へ",
+          "category": "オーケストラ系",
+          "caption": "スケール感のある壮大なオーケストラ",
+          "src": "./blobs/YXVkaW8vbG0zMjU0NG13dzV3aTN5Lm1wMw",
+          "blobKey": "audio/lm32544mww5wi3y.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "届けたい想い",
+          "category": "オーケストラ系",
+          "caption": "感動シーン向けのオーケストラ",
+          "src": "./blobs/YXVkaW8vMWw3bGJscW13dzV3d3RsLm1wMw",
+          "blobKey": "audio/1l7lblqmww5wwtl.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "再会",
+          "category": "オーケストラ系",
+          "caption": "感動シーン向けのオーケストラ",
+          "src": "./blobs/YXVkaW8vaDUzbGU2bG13dzV4MmZlLm1wMw",
+          "blobKey": "audio/h53le6lmww5x2fe.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "いつもの帰り道",
+          "category": "オーケストラ系",
+          "caption": "日常シーン向けの、穏やかなオーケストラ",
+          "src": "./blobs/YXVkaW8vNWdiaWVqNW13dzV4YWNiLm1wMw",
+          "blobKey": "audio/5gbiej5mww5xacb.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "激突",
+          "category": "ギター／エレキ系",
+          "caption": "エレキギター中心のバトル曲",
+          "src": "./blobs/YXVkaW8vNmFzZjNlc213dzV4ajd4Lm1wMw",
+          "blobKey": "audio/6asf3esmww5xj7x.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "風の草原",
+          "category": "ケルト系",
+          "caption": "ケルト風のフィールド曲。探索や移動の場面に",
+          "src": "./blobs/YXVkaW8vZmtkZmF1bW13dzV4dWx3Lm1wMw",
+          "blobKey": "audio/fkdfaummww5xulw.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "丘を越えて",
+          "category": "ケルト系",
+          "caption": "ケルト風のフィールド曲。探索や移動の場面に",
+          "src": "./blobs/YXVkaW8vMW83Zmxna214ZXoxMGlsLm1wMw",
+          "blobKey": "audio/1o7flgkmxez10il.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "旅の途中",
+          "category": "ケルト系",
+          "caption": "ケルト風のフィールド曲。探索や移動の場面に",
+          "src": "./blobs/YXVkaW8vY3hubXlodW13dzV6N3h4Lm1wMw",
+          "blobKey": "audio/cxnmyhumww5z7xx.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "虚構",
+          "category": "テクノ系",
+          "caption": "ダークな世界観向けのテクノ",
+          "src": "./blobs/YXVkaW8vMzgxZHVpM213dzV6Z2Q1Lm1wMw",
+          "blobKey": "audio/381dui3mww5zgd5.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "窓辺の午後",
+          "category": "ピアノ系",
+          "caption": "ピアノ中心の1曲",
+          "src": "./blobs/YXVkaW8vM3hjYmRhMm13dzYwMXBwLm1wMw",
+          "blobKey": "audio/3xcbda2mww601pp.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        },
+        {
+          "title": "Midnight Groove",
+          "category": "ファンク・ジャズ系",
+          "caption": "ファンク／ジャズ系のグルーヴ感のある1曲",
+          "src": "./blobs/YXVkaW8vMGdjeDQ0dW13dzYwdGZrLm1wMw",
+          "blobKey": "audio/0gcx44umww60tfk.mp3",
+          "imgSrc": "",
+          "imgBlobKey": "",
+          "imgWidth": "small",
+          "imgRounded": true,
+          "clickAction": "none",
+          "clickUrl": ""
+        }
+      ],
+      "waveform": false
+    },
+    {
+      "id": "q9m3j93mwv778zv",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "level": 1,
+      "text": "CONTACT"
+    },
+    {
+      "id": "sc037",
+      "type": "paragraph",
+      "text": "現在、アラズヨでは、楽曲・BGMの制作依頼を積極的に受け付けています。\nしっかりとヒアリングさせていただき、クライアント様の目的に合わせた制作をいたします。\nまずはお気軽な相談からでも構いませんので下記のお問い合わせからご連絡くださいませ。\n協業パートナーや業務提携のご提案なども歓迎しています。"
+    },
+    {
+      "id": "sc038",
+      "type": "paragraph",
+      "text": "**highlight-tokyo@hlt-llc.co.jp**"
+    },
+    {
+      "id": "q1qyljpmwwt88sv",
+      "type": "image",
+      "accent": "",
+      "bg": "",
+      "src": "./blobs/dXBsb2Fkcy91OXY3dGR6bXd3dGxrc2QucG5n",
+      "blobKey": "uploads/u9v7tdzmwwtlksd.png",
+      "caption": "本ページ\nスマホ閲覧用QRコード",
+      "alt": "ARAZUYO 実績ショーケースをスマートフォンで開くためのQRコード",
+      "width": "small",
+      "align": "center",
+      "rounded": true,
+      "clickAction": "none",
+      "clickUrl": ""
+    }
+  ],
+  "header": {
+    "enabled": false,
+    "kicker": "",
+    "title": "",
+    "subtitle": "",
+    "lead": "",
+    "meta": "",
+    "bg": "",
+    "textColor": "",
+    "accent": ""
+  },
+  "footer": {
+    "enabled": true,
+    "text": "© 2026 HighLight Tokyo LLC.／ARAZUYO",
+    "bg": "",
+    "textColor": "",
+    "accent": "",
+    "lineAligns": [
+      "center"
+    ]
+  },
+  "settings": {
+    "fontSize": "standard",
+    "paperBg": "",
+    "theme": "mono",
+    "dataVersion": 2
+  }
+}
