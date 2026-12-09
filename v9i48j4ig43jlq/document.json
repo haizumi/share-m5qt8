@@ -1,0 +1,66 @@
+{
+  "title": "地図・フォーム動作確認用",
+  "category": "見本・検証用",
+  "status": "下書き",
+  "template": "internal",
+  "blocks": [
+    {
+      "id": "mft26h001",
+      "type": "heading",
+      "level": 1,
+      "text": "地図・フォーム動作確認用"
+    },
+    {
+      "id": "mft26p002",
+      "type": "paragraph",
+      "text": "この資料は、地図ブロックとお問い合わせフォームブロックが、書き出して公開したページで正しく読み込まれるかを確認するためのテスト資料です。下の地図（池袋駅）の埋め込みと、フォーム側の表示が、公開ページで実際にどう出るかを確かめるために使います。"
+    },
+    {
+      "id": "mft26m003",
+      "type": "accessMap",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "place": "池袋駅",
+      "address": "〒171-0022 東京都豊島区南池袋1丁目28-2（池袋駅）",
+      "note": "JR山手線・埼京線・湘南新宿ライン、東武東上線、西武池袋線、東京メトロ丸ノ内線・有楽町線・副都心線が乗り入れています。",
+      "routeLabel": "経路を見る",
+      "routeUrl": "https://www.google.com/maps/dir/?api=1&destination=%E6%B1%A0%E8%A2%8B%E9%A7%85"
+    },
+    {
+      "id": "mft26f004",
+      "type": "contactForm",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "title": "お問い合わせ",
+      "embedUrl": "https://forms.gle/sfJQ5Bpphxi9CX7F8",
+      "email": "highlight-tokyo@hlt-llc.co.jp",
+      "note": "埋め込みフォームの読み込み確認用です。"
+    }
+  ],
+  "header": {
+    "enabled": false,
+    "kicker": "",
+    "title": "",
+    "subtitle": "",
+    "lead": "",
+    "meta": "",
+    "bg": "",
+    "textColor": "",
+    "accent": ""
+  },
+  "footer": {
+    "enabled": false,
+    "text": "",
+    "bg": "",
+    "textColor": "",
+    "accent": ""
+  },
+  "settings": {
+    "fontSize": "standard",
+    "paperBg": "",
+    "theme": "",
+    "dataVersion": 0
+  }
+}

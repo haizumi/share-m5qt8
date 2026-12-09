@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "dataVersion": 2,
+  "document": {
+    "title": "地図・フォーム動作確認用",
+    "category": "見本・検証用",
+    "status": "下書き",
+    "template": "internal"
+  },
+  "media": [],
+  "assets": [
+    {
+      "file": "assets/style.css",
+      "role": "style"
+    },
+    {
+      "file": "assets/app.js",
+      "role": "script"
+    },
+    {
+      "file": "assets/reveal.css",
+      "role": "reveal-style"
+    },
+    {
+      "file": "assets/reveal.js",
+      "role": "reveal-script"
+    }
+  ]
+}
