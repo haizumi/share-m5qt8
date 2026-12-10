@@ -1,0 +1,866 @@
+{
+  "title": "アラズヨ ヴィジョンボード",
+  "category": "事業・レーベル資料",
+  "status": "完成",
+  "template": "internal",
+  "blocks": [
+    {
+      "id": "av012",
+      "type": "heading",
+      "level": 1,
+      "text": "事業イメージ"
+    },
+    {
+      "id": "av018",
+      "type": "heading",
+      "level": 2,
+      "text": "ライセンスビジネス"
+    },
+    {
+      "type": "circularChart",
+      "centerTitle": "自社IP",
+      "centerSub": "キャラクター／物語など",
+      "items": [
+        {
+          "icon": "🎮",
+          "label": "ゲーム",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "📺",
+          "label": "アニメ",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "🎁",
+          "label": "グッズ",
+          "badge": "",
+          "highlight": true
+        },
+        {
+          "icon": "🎫",
+          "label": "イベント",
+          "badge": "",
+          "highlight": true
+        },
+        {
+          "icon": "🎭",
+          "label": "コスプレ",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "🔖",
+          "label": "小説",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "🎚️",
+          "label": "音楽",
+          "badge": "",
+          "highlight": true
+        },
+        {
+          "icon": "💎",
+          "label": "etc.",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "📖",
+          "label": "漫画",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "✨",
+          "label": "VTuber",
+          "badge": "",
+          "highlight": true
+        },
+        {
+          "icon": "🖥️",
+          "label": "出版",
+          "badge": "",
+          "highlight": false
+        }
+      ],
+      "id": "5t85s24mwoqibnk",
+      "fontSize": "small",
+      "gap": "standard",
+      "diaCenter": "standard",
+      "diaChip": "small",
+      "mode": "radial",
+      "v": 1,
+      "center": "↻",
+      "steps": [
+        {
+          "icon": "🌱",
+          "title": "ステップ1",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "💼",
+          "title": "ステップ2",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "👥",
+          "title": "ステップ3",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "♥",
+          "title": "ステップ4",
+          "body": "説明を書きます。"
+        }
+      ]
+    },
+    {
+      "id": "u0p4wkjmwpxxby6",
+      "type": "cards",
+      "accent": "",
+      "bg": "",
+      "items": [
+        {
+          "title": "AIが真似できない領域",
+          "body": "AIは「ドラゴンボールのような作品」を生成できても、「ドラゴンボール」を生成するのはNG"
+        },
+        {
+          "title": "自分たちだけで仕事が補完できる",
+          "body": "自社IPを育成することで発生するマネタイズを内部だけで完結したい"
+        }
+      ]
+    },
+    {
+      "id": "4xh2kxcmwqc9od6",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "level": 3,
+      "text": "自社IPを保有する必要性"
+    },
+    {
+      "id": "p56j9kumwqcah7n",
+      "type": "paragraph",
+      "accent": "",
+      "bg": "",
+      "text": "AIの普及によってコンテンツ制作の参入ハードルが下がりました。\nそれにより、AIを導入・活用する企業が更に増え、コスト削減によって自社で完結できるようになってくると、クリエイターの受注案件が減少していく可能性を感じています。"
+    },
+    {
+      "id": "bpnycc2mwqcog4b",
+      "type": "paragraph",
+      "accent": "",
+      "bg": "",
+      "text": "「鳥山明のようなイラスト」「米津玄師のような音楽」「鬼滅の刃のような漫画」などなど、さまざまな模倣が増える中、知的財産そのもの（ドラゴンボールやワンピースなど）を複製することは法的に禁止されています。"
+    },
+    {
+      "id": "6di9jdcmwqcx34k",
+      "type": "paragraph",
+      "accent": "",
+      "bg": "",
+      "text": "自社が（単体または複数の）IPを保有・育成することで外部に依存せず、自社や協業パートナー・企業間で循環可能なビジネスを形成することが必要と考えています。"
+    },
+    {
+      "id": "av022",
+      "type": "heading",
+      "level": 2,
+      "text": "IPの構造"
+    },
+    {
+      "type": "vennDiagram",
+      "mode": "3",
+      "circles": [
+        {
+          "icon": "📁",
+          "title": "原作者",
+          "body": ""
+        },
+        {
+          "icon": "👤",
+          "title": "クリエイター",
+          "body": ""
+        },
+        {
+          "icon": "✨",
+          "title": "ファン",
+          "body": ""
+        }
+      ],
+      "centerIcon": "",
+      "centerLabel": "IP",
+      "id": "av024",
+      "fontSize": "large",
+      "gap": "standard",
+      "diaCircle": "standard",
+      "diaBadge": "small",
+      "diaOverlap": "shallow"
+    },
+    {
+      "id": "eby6udlmwrgddzg",
+      "type": "cards",
+      "accent": "",
+      "bg": "",
+      "items": [
+        {
+          "title": "IP",
+          "body": "自社で保有する知的財産。人間やAIに侵害されることのないもの\nここではゲーム、アニメ、小説、音楽など「原作」と呼ばれるものが含まれるコンテンツを指します"
+        }
+      ]
+    },
+    {
+      "id": "qmkvfd6mwqby1pe",
+      "type": "cards",
+      "accent": "",
+      "bg": "",
+      "items": [
+        {
+          "title": "原作者",
+          "body": "物語やキャラクターを軸とした作品を作る人"
+        },
+        {
+          "title": "クリエイター",
+          "body": "「原作」を形にしたり、派生したものを制作する人"
+        },
+        {
+          "title": "ファン",
+          "body": "IPを推してくれる消費者であり、拡散の起点となる人"
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "id": "jt4l9w0mwpynptz",
+      "type": "panel",
+      "accent": "",
+      "bg": "",
+      "title": "モデルイメージ",
+      "children": [
+        {
+          "id": "z7zjayjmwpyoq7j",
+          "type": "list",
+          "accent": "",
+          "bg": "",
+          "items": [
+            "[KAMITSUBAKI STUDIO](https://kamitsubaki.jp/)"
+          ],
+          "ordered": false
+        }
+      ]
+    },
+    {
+      "id": "clqzhhemwpxt9m6",
+      "type": "heading",
+      "level": 2,
+      "text": "制作事業"
+    },
+    {
+      "type": "circularChart",
+      "centerTitle": "アラズヨ",
+      "centerSub": "",
+      "items": [
+        {
+          "icon": "💭",
+          "label": "声優",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "🎨",
+          "label": "イラスト",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "💎",
+          "label": "etc.",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "📖",
+          "label": "シナリオ",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "🎚️",
+          "label": "音楽",
+          "badge": "",
+          "highlight": true
+        },
+        {
+          "icon": "🎦",
+          "label": "動画",
+          "badge": "",
+          "highlight": false
+        }
+      ],
+      "id": "czt4cgzmwpxf8bp",
+      "fontSize": "small",
+      "gap": "standard",
+      "diaCenter": "standard",
+      "diaChip": "standard",
+      "marginY": "standard",
+      "mode": "radial",
+      "v": 1,
+      "center": "↻",
+      "steps": [
+        {
+          "icon": "🌱",
+          "title": "ステップ1",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "💼",
+          "title": "ステップ2",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "👥",
+          "title": "ステップ3",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "♥",
+          "title": "ステップ4",
+          "body": "説明を書きます。"
+        }
+      ]
+    },
+    {
+      "id": "qphb8bvmwpy58v2",
+      "type": "cards",
+      "accent": "",
+      "bg": "",
+      "items": [
+        {
+          "title": "ライセンスビジネスに対するリスクヘッジ",
+          "body": "自社IPの成功難易度（ランニングコストやマネタイズなど）を外貨獲得によって事業破綻を予防する"
+        },
+        {
+          "title": "ライセンスビジネスとの連携",
+          "body": "在籍クリエイターの幅 ⇄ 自社IPの幅\n相互に事業拡大を視野に入れることができる"
+        }
+      ]
+    },
+    {
+      "id": "8soq20rmwqe5rdg",
+      "type": "panel",
+      "accent": "",
+      "bg": "",
+      "title": "モデルイメージ",
+      "children": [
+        {
+          "id": "avumuofmwqe5rdh",
+          "type": "list",
+          "accent": "",
+          "bg": "",
+          "items": [
+            "[トライフロンティア株式会社](https://trifrontier.co.jp/)"
+          ],
+          "ordered": false
+        }
+      ]
+    },
+    {
+      "id": "nagi-ugc-h2",
+      "type": "heading",
+      "level": 2,
+      "text": "UGCサービス運営"
+    },
+    {
+      "id": "nagi-ugc-radial",
+      "type": "circularChart",
+      "centerTitle": "サービス",
+      "centerSub": "投稿基盤",
+      "items": [
+        {
+          "icon": "📖",
+          "label": "小説",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "💬",
+          "label": "漫画",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "🌱",
+          "label": "IPの種まき",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "👥",
+          "label": "クリエイター発掘",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "🖥️",
+          "label": "自社出版の入り口",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "♥",
+          "label": "読者・ファン獲得",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "🎨",
+          "label": "イラスト",
+          "badge": "",
+          "highlight": false
+        }
+      ],
+      "diaChip": "small",
+      "fontSize": "small",
+      "mode": "radial",
+      "v": 1,
+      "center": "↻",
+      "steps": [
+        {
+          "icon": "🌱",
+          "title": "ステップ1",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "💼",
+          "title": "ステップ2",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "👥",
+          "title": "ステップ3",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "♥",
+          "title": "ステップ4",
+          "body": "説明を書きます。"
+        }
+      ]
+    },
+    {
+      "id": "nagi-ugc-cards",
+      "type": "cards",
+      "items": [
+        {
+          "title": "IPの種まき",
+          "body": "投稿された物語や設定そのものが、原案者との協働や編集を経て、新しい自社IPの種になる"
+        },
+        {
+          "title": "クリエイターの発掘",
+          "body": "投稿者の中から、原作者、作家、漫画家、イラストレーターなど、将来一緒に自社IPを作るクリエイターを探す場になる"
+        },
+        {
+          "title": "出版への出口",
+          "body": "育った作品は自社出版につなぐことが可能となり、サービスがそのまま出版事業の入口として可能性を見出せる"
+        }
+      ]
+    },
+    {
+      "id": "77qk3ipmwqej9yt",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "level": 3,
+      "text": "人材・IP発掘×ファン獲得の場"
+    },
+    {
+      "id": "nagi-ugc-intro",
+      "type": "paragraph",
+      "text": "自社でUGCサービスを運営する事業として、誰もが小説や漫画などの作品を投稿・公開が可能"
+    },
+    {
+      "id": "s6ziojrmwqehnit",
+      "type": "paragraph",
+      "text": "将来的なIPとクリエイター発掘とファン形成（見込み客）の場としても可能性を感じています"
+    },
+    {
+      "id": "di1idk3mwqeapl9",
+      "type": "panel",
+      "accent": "",
+      "bg": "",
+      "title": "モデルイメージ",
+      "children": [
+        {
+          "id": "z2enwvkmwqeapl9",
+          "type": "list",
+          "accent": "",
+          "bg": "",
+          "items": [
+            "[小説家になろう](https://syosetu.com/)",
+            "[カクヨム](https://kakuyomu.jp/)",
+            "[ニコニコ漫画](https://manga.nicovideo.jp/)",
+            "[pixivコミック](https://comic.pixiv.net/)"
+          ],
+          "ordered": false
+        }
+      ]
+    },
+    {
+      "id": "av029",
+      "type": "heading",
+      "level": 1,
+      "text": "循環構造"
+    },
+    {
+      "type": "circularChart",
+      "centerTitle": "自社IP",
+      "centerSub": "NoWorld または 新規IP",
+      "steps": [
+        {
+          "icon": "🌱",
+          "title": "基盤",
+          "body": "企画・シナリオによってIP全体の基盤となる魅力的な原作を構築する"
+        },
+        {
+          "icon": "👥",
+          "title": "パートナーシップ",
+          "body": "自社または協業パートナー・企業によるスキルによって原作を作品として構築する"
+        },
+        {
+          "icon": "♥",
+          "title": "発信 ⇄ ファン獲得",
+          "body": "様々な表現媒体（小説・漫画・ゲームなど）を継続的に発信し、ファンを獲得していく"
+        },
+        {
+          "icon": "↻",
+          "title": "規模拡大",
+          "body": "IPの規模感によって更なる仕事が生まれる"
+        }
+      ],
+      "id": "av032",
+      "fontSize": "small",
+      "gap": "tight",
+      "diaCardW": "wide",
+      "diaArrow": "thin",
+      "mode": "loop",
+      "v": 1,
+      "center": "↻",
+      "items": [
+        {
+          "icon": "♪",
+          "label": "項目1",
+          "badge": "現在",
+          "highlight": true
+        },
+        {
+          "icon": "◆",
+          "label": "項目2",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "●",
+          "label": "項目3",
+          "badge": "",
+          "highlight": false
+        },
+        {
+          "icon": "▲",
+          "label": "項目4",
+          "badge": "",
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "type": "bandFlow",
+      "topLabel": "ライセンスビジネスの構造を支える",
+      "title": "制作事業",
+      "leftIcon": "💼",
+      "leftTitle": "各種クライアントワーク",
+      "chips": [
+        {
+          "icon": "💰",
+          "label": "収益"
+        },
+        {
+          "icon": "▦",
+          "label": "経験"
+        },
+        {
+          "icon": "👥",
+          "label": "人脈"
+        },
+        {
+          "icon": "✦",
+          "label": "技術"
+        }
+      ],
+      "rightIcon": "🌱",
+      "rightTitle": "IPビジネスの継続的な予算",
+      "note": "マネタイズポイントを一本化せず、一つの事業に依存しない",
+      "id": "av036"
+    },
+    {
+      "type": "bandFlow",
+      "topLabel": "クリエイター・ファンを育てられる",
+      "title": "UGCサービス運営",
+      "leftIcon": "🔍",
+      "leftTitle": "UGCサービス",
+      "chips": [
+        {
+          "icon": "👥",
+          "label": "人材"
+        },
+        {
+          "icon": "💰",
+          "label": "集客"
+        }
+      ],
+      "rightIcon": "🌱",
+      "rightTitle": "有望な人材・IPに繋がる",
+      "note": "直接的なマネタイズポイントはないが、潜在的な人材と見込み客の獲得が視野に入る",
+      "id": "5mikemrmwrfzp98"
+    },
+    {
+      "id": "av040",
+      "type": "heading",
+      "level": 1,
+      "text": "ライセンス例"
+    },
+    {
+      "type": "branchChart",
+      "topLabel": "WHAT IF",
+      "topTitle": "NoWorld｜ゲーム化",
+      "items": [
+        {
+          "icon": "",
+          "to": "音楽",
+          "title": "主題歌・BGM",
+          "body": "作曲・作詞・編曲・MIX\n収録・マスタリング・etc."
+        },
+        {
+          "icon": "",
+          "to": "グラフィック",
+          "title": "イラスト・UI",
+          "body": "各種イラスト・背景・UI\n3D・Live2D・etc."
+        },
+        {
+          "icon": "",
+          "to": "映像",
+          "title": "各種動画",
+          "body": "OP・ED・PV\netc."
+        },
+        {
+          "icon": "",
+          "to": "声優",
+          "title": "ボイス",
+          "body": "CV・MC・ナレーション\nラジオ・ライブ・etc."
+        },
+        {
+          "icon": "",
+          "to": "原作",
+          "title": "シナリオ・企画",
+          "body": "企画・シナリオ・各種設定\netc."
+        },
+        {
+          "icon": "",
+          "to": "物販",
+          "title": "グッズ",
+          "body": "グッズ・アパレル・コスプレ\netc."
+        },
+        {
+          "icon": "",
+          "to": "体験",
+          "title": "イベント",
+          "body": "ライブ・展示・コラボカフェ\n関連イベント・etc."
+        },
+        {
+          "icon": "",
+          "to": "派生",
+          "title": "クロスメディア",
+          "body": "小説・漫画・アニメ・映画\nドラマ・舞台・タイアップ・etc.\n"
+        },
+        {
+          "icon": "",
+          "to": "UGC",
+          "title": "ユーザー生成コンテンツ",
+          "body": "二次創作・ファンアート\netc."
+        }
+      ],
+      "id": "av044"
+    },
+    {
+      "id": "av045",
+      "type": "paragraph",
+      "text": "制作事業は他社IPの一部業務を担う形で対価を得る構造が基本となっています。\nだからこそ自社IPを保有することで自社IP内で仕事を生み出すことを理想として考えています。"
+    },
+    {
+      "id": "w0c9qi7mwrgpez9",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "level": 2,
+      "text": "循環を持続させるために"
+    },
+    {
+      "id": "av052",
+      "type": "paragraph",
+      "text": "昨今、多くのVTuber事務所の撤退している背景から以下の二点がポイント"
+    },
+    {
+      "id": "6iw0omkmwrgtbzp",
+      "type": "cards",
+      "accent": "",
+      "bg": "",
+      "items": [
+        {
+          "title": "VTuber・タレント（IP）に依存している",
+          "body": "クライアントワークと異なり、人気＝集客＝収益という基本構造上、人気が無ければが減少し、その人気を作る、または戻すために予算を投じ、継続が難しくなっていく。この構造は他の漫画、ゲーム、小説などの他IPも同様の構造となっている"
+        },
+        {
+          "title": "複数の収益源を構築していない",
+          "body": "（VTuber事務所の）所属タレントのイベント、投げ銭、各種サブスク、グッズなど、複数の収益源はあるが、前述のようにあくまで所属タレントに依存している以上、本質的には単一の収益源となっている。運営元の企業がVTuber事業以外を軸としている場合はその限りではない"
+        }
+      ],
+      "columns": "1",
+      "gap": "standard",
+      "marginY": "standard",
+      "radius": "standard"
+    },
+    {
+      "id": "9e8r9x3mwrihv5r",
+      "type": "keyPoints",
+      "accent": "",
+      "bg": "",
+      "items": [
+        {
+          "text": "循環構造を支えるための事業を構築する必要がある",
+          "note": "外貨獲得によって予算を作り、ライセンスビジネスを拡大させるための基盤とさせる"
+        }
+      ],
+      "numbered": false
+    },
+    {
+      "id": "av062",
+      "type": "heading",
+      "level": 1,
+      "text": "未来像の広がり方"
+    },
+    {
+      "type": "circularChart",
+      "centerTitle": "現在地",
+      "centerSub": "音楽中心",
+      "items": [
+        {
+          "ringLabel": "1",
+          "title": "音楽中心の活動",
+          "badge": "現在",
+          "body": "IP｜NoWorld・音楽\n制作事業｜音楽",
+          "chips": [
+            "受託事業を土台に",
+            "体制・ルールづくり"
+          ]
+        },
+        {
+          "ringLabel": "2",
+          "title": "制作事業とIP確立",
+          "badge": "",
+          "body": "IP｜NoWorld 原作構築\n制作事業｜音楽以外の受注カテゴリの増設",
+          "chips": [
+            "受注範囲拡大",
+            "クリエイター募集"
+          ]
+        },
+        {
+          "ringLabel": "3",
+          "title": "メディア展開",
+          "badge": "",
+          "body": "IP｜NoWorld メディア展開・連携／新規IP\n制作事業｜制作事業 規模拡大",
+          "chips": [
+            "事業の最大化",
+            "新規IPも視野に"
+          ]
+        }
+      ],
+      "id": "av064",
+      "mode": "concentric",
+      "v": 1,
+      "center": "↻",
+      "steps": [
+        {
+          "icon": "🌱",
+          "title": "ステップ1",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "💼",
+          "title": "ステップ2",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "👥",
+          "title": "ステップ3",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "♥",
+          "title": "ステップ4",
+          "body": "説明を書きます。"
+        }
+      ]
+    },
+    {
+      "id": "t1f2b7rmwrr1d63",
+      "type": "keyPoints",
+      "accent": "",
+      "bg": "",
+      "items": [
+        {
+          "text": "非常に大きな構想、けれど",
+          "note": "自社IPが育てば育つほど仕事と集客の機会が増えていく"
+        }
+      ],
+      "numbered": false
+    },
+    {
+      "id": "av061",
+      "type": "paragraph",
+      "text": "その結果、自社 ⇄ 協業パートナー／企業という関係がより大切になっていきます。\nライセンスビジネスは難易度が高い事業ではありますが、まずは基盤となる事業を固めていきます。"
+    }
+  ],
+  "header": {
+    "enabled": false,
+    "kicker": "ビジネスモデルのイメージ共有",
+    "title": "アラズヨ｜ヴィジョンボード",
+    "subtitle": "",
+    "lead": "",
+    "meta": "2026.11.21. 初稿",
+    "bg": "",
+    "textColor": "",
+    "accent": "",
+    "alignKicker": "left",
+    "alignMeta": "right",
+    "innerDivMode": "on",
+    "innerLineStyle": "solid"
+  },
+  "footer": {
+    "enabled": false,
+    "text": "アラズヨ／ARAZUYO",
+    "bg": "",
+    "textColor": "",
+    "accent": "",
+    "lineGap": "narrow",
+    "lineAligns": [
+      "center"
+    ]
+  },
+  "settings": {
+    "fontSize": "standard",
+    "paperBg": "",
+    "theme": "",
+    "dataVersion": 2
+  }
+}
