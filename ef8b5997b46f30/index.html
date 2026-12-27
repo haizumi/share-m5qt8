@@ -1,0 +1,1340 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>アラズヨ ヴィジョンボード リデザインモック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060f1c; --bg2:#0a1829; --panel:#0d1f36; --panel2:#10263f;
+  --line:rgba(140,195,235,.22); --line-soft:rgba(140,195,235,.13);
+  --ink:#eaf4fc; --muted:#a9c2d8; --faint:#7e9ab4;
+  --ice:#9fdcf7; --ice2:#5fb6e8; --ice-deep:#1d4d73;
+  --gold:#e3b45c; --gold-bg:#2a2110;
+  --radius:20px;
+  --font:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:var(--font); color:var(--ink);
+  background:
+    radial-gradient(1100px 620px at 85% -120px, rgba(63,140,205,.20), transparent 62%),
+    radial-gradient(900px 700px at -180px 34%, rgba(40,105,170,.13), transparent 60%),
+    radial-gradient(1000px 800px at 110% 78%, rgba(40,105,170,.10), transparent 62%),
+    linear-gradient(180deg,#071426 0%,var(--bg) 340px,#050d18 100%);
+  line-height:1.85; font-size:16.5px;
+  line-break:strict; overflow-wrap:break-word; word-break:auto-phrase;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+/* faint ripple texture */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    repeating-radial-gradient(circle at 88% -6%, transparent 0 118px, rgba(140,200,240,.045) 118px 119px, transparent 119px 238px),
+    repeating-radial-gradient(circle at -8% 62%, transparent 0 148px, rgba(140,200,240,.035) 148px 149px, transparent 149px 298px);
+}
+::selection{background:rgba(95,182,232,.45)}
+a{color:var(--ice)}
+button{font-family:inherit}
+.ic{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+
+/* ---------- mock badge ---------- */
+.mock-badge{
+  position:fixed; top:14px; right:16px; z-index:60;
+  font-size:11.5px; letter-spacing:.14em; color:var(--ice);
+  border:1px solid var(--line); border-radius:999px; padding:5px 13px;
+  background:rgba(8,22,40,.72); backdrop-filter:blur(8px);
+}
+
+/* ---------- TOC rail (desktop) ---------- */
+.toc-rail{
+  position:fixed; left:26px; top:50%; transform:translateY(-50%); z-index:50;
+  width:168px; display:none;
+}
+.toc-rail .toc-title{font-size:11px; letter-spacing:.3em; color:var(--faint); margin:0 0 12px 14px}
+.toc-rail ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line-soft)}
+.toc-rail a{
+  display:flex; align-items:baseline; gap:10px; text-decoration:none;
+  color:var(--muted); font-size:13.5px; line-height:1.5;
+  padding:7px 10px 7px 14px; margin-left:-1px; border-left:2px solid transparent;
+  transition:color .25s,border-color .25s,background .25s; border-radius:0 8px 8px 0;
+}
+.toc-rail a{white-space:nowrap}
+.toc-rail a .n{font-size:11px; color:var(--faint); letter-spacing:.08em; min-width:24px}
+.toc-rail a:hover{color:var(--ink)}
+.toc-rail a.active{color:var(--ice); border-left-color:var(--ice2); background:linear-gradient(90deg,rgba(95,182,232,.14),transparent)}
+.toc-rail a.active .n{color:var(--ice)}
+
+/* ---------- TOC bottom bar (mobile / tablet) ---------- */
+.toc-bar{
+  position:fixed; left:0; right:0; bottom:0; z-index:55;
+  background:rgba(7,19,35,.88); backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);
+  padding:8px 14px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.toc-bar-row{display:flex; align-items:center; gap:12px; max-width:1060px; margin:0 auto}
+.toc-now{flex:1; min-width:0; font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.toc-now b{color:var(--ice); font-weight:700; margin-right:8px}
+.toc-toggle{
+  min-height:40px; padding:0 18px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--line); background:rgba(95,182,232,.12); color:var(--ice);
+  font-size:13.5px; display:inline-flex; align-items:center; gap:7px;
+}
+.toc-sheet{display:none; max-width:1060px; margin:10px auto 4px}
+.toc-sheet.open{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.toc-sheet a{
+  display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--muted);
+  font-size:13.5px; padding:10px 12px; border:1px solid var(--line-soft); border-radius:12px; min-height:44px;
+}
+.toc-sheet a .n{font-size:11px;color:var(--faint)}
+.toc-sheet a.active{color:var(--ice); border-color:var(--ice2); background:rgba(95,182,232,.12)}
+@media(min-width:1280px){
+  .toc-rail{display:block}
+  .toc-bar{display:none}
+}
+
+/* ---------- layout ---------- */
+main{position:relative; z-index:1; max-width:1060px; margin:0 auto; padding:0 22px 90px}
+@media(min-width:1280px){ main{margin-left:228px; margin-right:auto; max-width:1040px} }
+@media(max-width:1279px){ main{padding-bottom:150px} }
+section{scroll-margin-top:28px}
+.reveal{opacity:1}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1; transform:none; transition:none}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 8px; text-align:left}
+.hero .kicker{display:inline-flex; align-items:center; gap:9px; font-size:12.5px; letter-spacing:.26em; color:var(--ice); border:1px solid var(--line); border-radius:999px; padding:6px 16px; background:rgba(95,182,232,.08)}
+.hero h1{font-size:clamp(20px,6.5vw,44px); line-height:1.35; margin:26px 0 6px; font-weight:700; letter-spacing:.02em; white-space:nowrap}
+.hero h1 .l2{color:var(--ice)}
+.hero .h1-rule{width:72px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ice2),transparent);margin:20px 0 34px}
+
+/* diagram canvas shared */
+.canvas{
+  position:relative; border:1px solid var(--line-soft); border-radius:26px;
+  background:
+    radial-gradient(640px 380px at 50% 46%, rgba(70,150,215,.13), transparent 68%),
+    radial-gradient(rgba(150,205,245,.07) 1px, transparent 1.4px),
+    linear-gradient(180deg,rgba(17,40,68,.55),rgba(9,24,43,.65));
+  background-size:auto,26px 26px,auto;
+  overflow:hidden;
+}
+.canvas-pad{padding:34px 30px}
+
+/* radial diagram */
+.radial{aspect-ratio:940/560}
+.radial svg.wires{position:absolute; inset:0; width:100%; height:100%}
+.radial .center{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:262px; height:262px; border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#cdeffb,#8fd2f4 58%,#5fb0e2);
+  color:#0a2c47; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:20px; box-shadow:0 0 0 14px rgba(120,195,240,.10),0 0 70px rgba(95,182,232,.35);
+  z-index:2;
+}
+.radial .center::after{content:""; position:absolute; inset:-26px; border:1.5px dashed rgba(150,210,248,.45); border-radius:50%}
+.radial .center .big{font-size:37px; font-weight:700; line-height:1.3; letter-spacing:.06em}
+.radial .center .sub{font-size:12.5px; white-space:nowrap; margin-top:5px; color:#14486e}
+.rchip{
+  position:absolute; transform:translate(-50%,-50%); z-index:3;
+  display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+  font-size:15px; font-weight:700; color:var(--ink);
+  background:rgba(13,33,56,.92); border:1px solid var(--line);
+  border-radius:999px; padding:10px 18px; box-shadow:0 8px 22px rgba(0,0,0,.35);
+}
+.rchip .ic{color:var(--ice)}
+.rchip.hot{background:linear-gradient(180deg,#b9e6fb,#8fd2f4); color:#0a2c47; border-color:transparent; font-size:16.5px; padding:12px 20px}
+.rchip.hot .ic{color:#0a2c47}
+.now-badge{font-size:11px; font-weight:700; background:#0a2c47; color:var(--ice); border-radius:999px; padding:2px 10px; letter-spacing:.1em}
+
+/* emphasis statement */
+.emphasis{margin:40px 0; text-align:center; padding:8px 12px}
+.emphasis .em-line{width:54px;height:2px;background:var(--ice2);border-radius:2px;margin:0 auto 22px;opacity:.8}
+.emphasis p{font-size:clamp(19px,2.6vw,24px); font-weight:700; line-height:1.95; margin:0 auto; max-width:840px}
+.emphasis p + p{margin-top:14px}
+.emphasis .hl{color:var(--ice)}
+.emphasis-long{margin:48px 0 40px}
+.emphasis-long p{font-size:clamp(17px,2.15vw,21px); line-height:2; max-width:880px; word-break:auto-phrase; text-wrap:balance}
+.emphasis-long p + p{margin-top:22px}
+.emphasis-long .nb{display:inline-block}
+@media(max-width:700px){ .emphasis-long .ph-br{display:none} }
+
+/* section header */
+.sec{margin-top:110px}
+.sec-head{position:relative; margin-bottom:30px}
+.sec-head .ghost{
+  position:absolute; right:-6px; top:-58px; font-size:118px; font-weight:700; line-height:1;
+  color:transparent; -webkit-text-stroke:1px rgba(140,200,240,.16); pointer-events:none; user-select:none;
+}
+.sec-head .sec-tag{display:inline-flex; align-items:center; gap:10px; font-size:12.5px; letter-spacing:.3em; color:var(--ice)}
+.sec-head .sec-tag::before{content:""; width:34px; height:2px; background:var(--ice2); border-radius:2px}
+.sec-head h2{font-size:clamp(26px,3.6vw,34px); line-height:1.5; margin:12px 0 0; font-weight:700}
+.sec-head .sec-rule{height:1px; background:linear-gradient(90deg,var(--line),transparent 85%); margin-top:22px}
+.sec-intro{max-width:840px; margin:0 0 30px}
+.sec-intro p{margin:0 0 1em}
+h3.sub{font-size:20px; margin:52px 0 18px; display:flex; align-items:center; gap:12px}
+h3.sub::after{content:""; flex:1; height:1px; background:var(--line-soft)}
+.body-p{max-width:840px}
+.body-p p{margin:0 0 1em}
+
+/* collapsible panel */
+details.panel{
+  border:1px solid var(--line-soft); border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(19,44,74,.5),rgba(11,28,49,.55));
+  margin:28px 0; overflow:hidden;
+}
+details.panel summary{
+  cursor:pointer; list-style:none; display:flex; align-items:center; gap:12px;
+  padding:15px 22px; min-height:52px; font-weight:700; font-size:15.5px;
+}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary .ptag{font-size:11px; letter-spacing:.18em; color:var(--ice); border:1px solid var(--line); border-radius:999px; padding:2px 11px; flex:none}
+details.panel summary .chev{margin-left:auto; color:var(--ice); transition:transform .3s; flex:none}
+details.panel[open] summary .chev{transform:rotate(180deg)}
+details.panel .panel-body{padding:2px 22px 20px; color:#d7e8f5; max-width:880px}
+details.panel .panel-body p{margin:0 0 .9em}
+details.panel .panel-body p:last-child{margin-bottom:0}
+
+/* chips */
+.chip{
+  display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:700;
+  border:1px solid var(--line); border-radius:999px; padding:6px 15px;
+  background:rgba(16,40,68,.7); color:var(--ink); white-space:nowrap;
+}
+.chip .ic{color:var(--ice)}
+.chip.hot{background:linear-gradient(180deg,#b9e6fb,#8fd2f4); color:#0a2c47; border-color:transparent}
+.chip.hot .ic{color:#0a2c47}
+
+.rchip,.chip,.step h4,.bcard h4,.zone-head h4,.venn2 h4,.venn3 h4,.band-card b,
+.trunk-card,.flow-node b,.role-card h4,.stage h4,.entrance,.fuel-label span,
+.radial .center,.loop .center,.venn-badge{word-break:keep-all}
+.stage .chip{white-space:normal}
+/* caption lines under diagrams */
+.caption{max-width:840px; margin:34px auto 0; text-align:center}
+.caption p{margin:0 0 .55em; font-size:17px; line-height:1.95}
+.caption .hl{color:var(--ice); font-weight:700}
+
+/* ---------- entrance animation ----------
+   Hidden states exist only under html.anim, which a head script adds
+   solely when IntersectionObserver is available and the user has not
+   asked for reduced motion; without JS everything stays visible.
+   Offset uses the independent `translate`/`scale` properties so it
+   composes with the translate(-50%,-50%) positioning transforms of
+   diagram parts instead of overriding them (no layout shift). */
+html.anim .anim-item{
+  opacity:0; translate:0 16px;
+  transition:opacity .7s ease, translate .7s cubic-bezier(.22,.61,.36,1), scale .7s cubic-bezier(.22,.61,.36,1);
+  transition-delay:var(--d,0ms);
+}
+html.anim .anim-item.anim-pop{scale:.94}
+html.anim .anim-item.anim-soft{scale:.975}
+/* panels hold a summary control: keep it visible/operable at all
+   times and animate only the gentle rise */
+html.anim .anim-item.anim-move{opacity:1}
+html.anim .anim-item.in{opacity:1; translate:0 0; scale:1}
+@media(prefers-reduced-motion:reduce){
+  html.anim .anim-item{opacity:1; translate:none; scale:none; transition:none}
+}
+@media print{
+  html.anim .anim-item{opacity:1 !important; translate:none !important; scale:none !important}
+}
+
+/* smooth panel open/close + TOC sheet (progressive enhancement) */
+details.panel{interpolate-size:allow-keywords}
+details.panel::details-content{
+  block-size:0; overflow:hidden;
+  transition:block-size .45s ease, content-visibility .45s allow-discrete;
+}
+details.panel[open]::details-content{block-size:auto}
+details.panel summary{transition:background .3s ease}
+details.panel summary:hover{background:rgba(95,182,232,.06)}
+.toc-sheet a{transition:color .25s,border-color .25s,background .25s}
+.toc-toggle{transition:background .25s,border-color .25s,color .25s}
+.toc-toggle:hover{background:rgba(95,182,232,.2)}
+.toc-sheet.open{transition:opacity .35s ease, translate .35s ease}
+@starting-style{ .toc-sheet.open{opacity:0; translate:0 8px} }
+@media(prefers-reduced-motion:reduce){
+  details.panel::details-content{transition:none}
+  .toc-sheet.open{transition:none}
+}
+</style>
+<script>
+/* opt into entrance animation only when it can actually run */
+(function(){
+  try{
+    if("IntersectionObserver" in window &&
+       !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      document.documentElement.classList.add("anim");
+      /* if the main script never runs, reveal everything again */
+      window.__animFallback = setTimeout(function(){
+        document.documentElement.classList.remove("anim");
+      }, 3500);
+    }
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="10" rx="5"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="14" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="4"/><path d="M6 14v6.5h12V14M12 10v10.5M12 10a2.6 2.6 0 1 1 2.6-2.6C14.6 9.4 12 10 12 10zm0 0a2.6 2.6 0 1 0-2.6-2.6C9.4 9.4 12 10 12 10z"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M14 6v2M14 11v2M14 16v2"/></symbol>
+<symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 10h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.8 2.8 0 0 1 0 5.6H16M8.5 3.5c0 1.2-1 1.6-1 2.8M12.5 3.5c0 1.2-1 1.6-1 2.8"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 4L3.5 7.5 5.5 11l2-.8V20h9v-9.8l2 .8 2-3.5L15.5 4a3.5 3.5 0 0 1-7 0z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-5 4z"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-3.6-2.6-5.5-7-5.5 0 4.4 2 7 7 5.5zm0-2.5c0-3.4 2.4-5.2 6.5-5.2 0 4.2-1.8 6.6-6.5 5.2z"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8M3.5 13h17"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.6a3.2 3.2 0 0 1 0 5.9M17.8 15.3c1.5.7 2.4 2.2 2.7 4.7"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20.5 3.5v4h-4"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .9-3 2.1 0 2.9 6 1.6 6 4 0 1.2-1.3 2.1-3 2.1-1.3 0-2.4-.5-3-1.3"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M9.5 20V4.5M15 20v-8M20 20V7"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 1 0-6.4-6.4l-1.5 1.5M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 1 0 6.4 6.4l1.5-1.5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.7L19.5 10l-5.7 1.8L12 17.5l-1.8-5.7L4.5 10l5.7-1.3zM19 16.5l.8 2.2 2.2.8-2.2.8L19 22.5l-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 2-2s-.8-1.6-.8-2.6c0-1.1.9-1.9 2.1-1.9H17a4.5 4.5 0 0 0 4.5-4.5C21.5 5.6 17.2 3.5 12 3.5z"/><circle cx="7.5" cy="10" r=".7" fill="currentColor"/><circle cx="11" cy="7" r=".7" fill="currentColor"/><circle cx="15.5" cy="9" r=".7" fill="currentColor"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M5 9.5l7 7 7-7"/></symbol>
+<symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 4v15M6 14l6 6 6-6"/></symbol>
+</defs>
+</svg>
+
+<div class="mock-badge">リデザインモック</div>
+
+<nav class="toc-rail" aria-label="目次">
+  <p class="toc-title">目次</p>
+  <ol id="tocRail"></ol>
+</nav>
+
+<div class="toc-bar">
+  <div class="toc-sheet" id="tocSheet"></div>
+  <div class="toc-bar-row">
+    <div class="toc-now" id="tocNow"><b>看板</b>ヴィジョンボード</div>
+    <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocSheet">
+      目次 <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+    </button>
+  </div>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" data-toc="看板|ヴィジョンボード">
+  <span class="kicker">ARAZUYO VISION BOARD</span>
+  <h1>アラズヨ <span class="l2">ヴィジョンボード</span></h1>
+  <div class="h1-rule"></div>
+
+  <div class="canvas radial" role="img" aria-label="放射図：中心の自社IPから、音楽・アーティスト／VTuber、ゲーム、アニメ、映像、グッズ、ライブ／イベント、コラボカフェ、コスプレ、小説、漫画へ広がる">
+    <svg class="wires" viewBox="0 0 940 560" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse cx="470" cy="280" rx="368" ry="212" fill="none" stroke="rgba(150,210,248,.28)" stroke-width="1.5" stroke-dasharray="3 7"/>
+      <g stroke="rgba(150,210,248,.4)" stroke-width="1.6">
+        <line x1="470" y1="280" x2="188" y2="78"/><line x1="470" y1="280" x2="470" y2="45"/>
+        <line x1="470" y1="280" x2="752" y2="78"/><line x1="470" y1="280" x2="865" y2="213"/>
+        <line x1="470" y1="280" x2="827" y2="370"/><line x1="470" y1="280" x2="639" y2="493"/>
+        <line x1="470" y1="280" x2="376" y2="515"/><line x1="470" y1="280" x2="141" y2="448"/>
+        <line x1="470" y1="280" x2="75" y2="308"/><line x1="470" y1="280" x2="94" y2="179"/>
+      </g>
+    </svg>
+    <div class="center">
+      <span class="big">自社IP</span>
+      <span class="sub">（NoWorld または新規IPなど）</span>
+    </div>
+    <span class="rchip hot" style="left:20%;top:14%"><svg class="ic"><use href="#i-music"/></svg>音楽・アーティスト／VTuber<span class="now-badge">現在</span></span>
+    <span class="rchip" style="left:50%;top:8%"><svg class="ic"><use href="#i-game"/></svg>ゲーム</span>
+    <span class="rchip" style="left:80%;top:14%"><svg class="ic"><use href="#i-play"/></svg>アニメ</span>
+    <span class="rchip" style="left:92%;top:38%"><svg class="ic"><use href="#i-film"/></svg>映像</span>
+    <span class="rchip" style="left:88%;top:66%"><svg class="ic"><use href="#i-gift"/></svg>グッズ</span>
+    <span class="rchip" style="left:68%;top:88%"><svg class="ic"><use href="#i-ticket"/></svg>ライブ／イベント</span>
+    <span class="rchip" style="left:40%;top:92%"><svg class="ic"><use href="#i-coffee"/></svg>コラボカフェ</span>
+    <span class="rchip" style="left:15%;top:80%"><svg class="ic"><use href="#i-shirt"/></svg>コスプレ</span>
+    <span class="rchip" style="left:8%;top:55%"><svg class="ic"><use href="#i-book"/></svg>小説</span>
+    <span class="rchip" style="left:10%;top:32%"><svg class="ic"><use href="#i-chat"/></svg>漫画</span>
+  </div>
+
+  <div class="emphasis emphasis-long reveal">
+    <div class="em-line"></div>
+    <p><span class="nb">アラズヨは、</span><span class="nb">受託制作を行う</span><span class="nb">組織というわけではなく、</span><br class="ph-br"><span class="nb">IP創出を基盤とした</span><span class="nb">組織を目指しています。</span></p>
+    <p><span class="nb">自社IPが仕事を生み、</span><br class="ph-br"><span class="nb">その仕事を</span><span class="nb">自社のクリエイターと</span><span class="nb">協業企業・パートナーが</span><span class="nb">担っていく組織です。</span></p>
+    <p><span class="nb">様々な企業が</span><span class="nb">自社の力だけで</span><span class="nb">事業を創出する力</span><span class="nb">（AIなど）を得ることで、</span><br class="ph-br"><span class="nb">将来的に外部委託が</span><span class="nb">減ってしまう可能性に対する</span><span class="nb">リスクヘッジでもあります。</span></p>
+  </div>
+
+  <details class="panel reveal" open>
+    <summary><span class="ptag">目指す姿</span>受託の先にある、構造そのもの<svg class="ic chev"><use href="#i-chev"/></svg></summary>
+    <div class="panel-body">
+      <p>受託制作は、仕事が来たら作り、納品したら終わる一方向の流れです。目指すのは、その先にある構造そのものです。仕事が次の仕事を生み、人が次の作品を生み、作品がまた人を集める。事業を複数持ち、それらが互いに支え合うことで、組織の中から継続的に仕事が生まれる状態を作ります。</p>
+    </div>
+  </details>
+</section>
+
+<style>
+/* ---------- venn 2 ----------
+   Geometry: circle centres sit at 26.8% / 73.2% and each text block is
+   centred exactly on its circle centre. The overlap is kept shallow
+   (circles 52.5% wide) so the 288px blocks clear the centre badge. */
+.venn2{aspect-ratio:940/550}
+.venn2 .circle{
+  position:absolute; top:50%; width:52.5%; aspect-ratio:1; transform:translateY(-50%);
+  border-radius:50%; border:1.5px solid rgba(150,210,248,.5);
+  background:radial-gradient(circle at 42% 38%, rgba(95,182,232,.20), rgba(60,130,195,.07) 70%);
+}
+.venn2 .circle.l{left:.55%}
+.venn2 .circle.r{right:.55%}
+.venn2 .vtext{
+  position:absolute; top:50%; transform:translate(-50%,-50%);
+  width:288px; height:224px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; z-index:2;
+}
+.venn2 .vtext.l{left:26.8%}
+.venn2 .vtext.r{left:73.2%}
+.venn2 .vicon{
+  width:52px;height:52px;border-radius:50%;margin:0 auto 12px; flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(10,32,56,.9); border:1px solid var(--line); color:var(--ice); font-size:22px;
+}
+.venn2 h4{font-size:22px; margin:0 0 10px; line-height:1.45}
+.venn2 .vtext p{margin:0; font-size:14.5px; line-height:1.95; color:#d7e8f5}
+.venn2 .venn-badge{box-shadow:0 0 0 6px rgba(95,182,232,.10),0 14px 34px rgba(0,0,0,.45)}
+.venn-badge{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3;
+  width:132px; height:132px; border-radius:50%;
+  background:radial-gradient(circle at 38% 30%,#173d5f,#0b2742);
+  border:2px solid var(--ice2);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  text-align:center; box-shadow:0 0 0 10px rgba(95,182,232,.10),0 14px 34px rgba(0,0,0,.45);
+}
+.venn-badge .ic{color:var(--ice); font-size:21px}
+.venn-badge b{font-size:17.5px; white-space:nowrap; letter-spacing:.03em}
+
+/* ---------- circular loop ---------- */
+.loop{aspect-ratio:940/770}
+.loop svg.arcs{position:absolute; inset:0; width:100%; height:100%}
+.loop .center{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:2;
+  width:248px; height:248px; border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#cdeffb,#8fd2f4 58%,#5fb0e2);
+  color:#0a2c47; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:18px;
+  box-shadow:0 0 0 16px rgba(120,195,240,.09),0 0 0 34px rgba(120,195,240,.05),0 0 80px rgba(95,182,232,.32);
+}
+.loop .center::after{content:""; position:absolute; inset:-52px; border:1.5px dashed rgba(150,210,248,.35); border-radius:50%}
+.loop .center .big{font-size:35px; font-weight:700; line-height:1.3; letter-spacing:.06em}
+.loop .center .sub{font-size:12px; white-space:nowrap; margin-top:4px; color:#14486e}
+.step{
+  position:absolute; transform:translate(-50%,-50%); z-index:3; width:28.5%;
+  background:linear-gradient(180deg,rgba(20,48,80,.96),rgba(12,32,56,.96));
+  border:1px solid var(--line); border-radius:18px; padding:16px 18px 14px;
+  box-shadow:0 14px 32px rgba(0,0,0,.4);
+}
+.step .s-head{display:flex; align-items:center; gap:10px; margin-bottom:7px}
+.step .s-num{
+  width:30px;height:30px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700; font-size:15px; color:#0a2c47;
+  background:linear-gradient(180deg,#cdeffb,#8fd2f4);
+}
+.step .s-ic{color:var(--ice); font-size:19px; margin-left:auto}
+.step h4{font-size:16.5px; margin:0; line-height:1.55}
+.step p{margin:0; font-size:13px; line-height:1.8; color:var(--muted);
+  word-break:auto-phrase; text-wrap:balance}
+.step p .nb{display:inline-block}
+.step.s1{left:50%;top:14.3%} .step.s2{left:82.3%;top:39.1%} .step.s3{left:69.6%;top:77.7%}
+.step.s4{left:30.4%;top:77.7%} .step.s5{left:17.7%;top:39.1%}
+
+/* fuel band */
+.fuel-label{display:flex; justify-content:center; margin:0 0 10px}
+.fuel-label span{
+  display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:var(--gold);
+  border:1px solid rgba(227,180,92,.5); border-radius:999px; padding:6px 18px; background:rgba(227,180,92,.08);
+}
+.band{
+  border:1px solid rgba(227,180,92,.4); border-radius:26px;
+  background:radial-gradient(560px 260px at 50% 0%, rgba(227,180,92,.12), transparent 70%),linear-gradient(180deg,#241b0c,#171106);
+  padding:30px 30px 22px;
+}
+.band-flow{display:flex; align-items:stretch; gap:16px}
+.band-card{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  background:rgba(13,33,56,.85); border:1px solid var(--line-soft); border-radius:18px; padding:20px 16px;
+}
+.band-card .ic{color:var(--gold); font-size:22px; margin-bottom:8px}
+.band-card b{font-size:16.5px; line-height:1.6}
+.band-card small{color:var(--muted); font-size:12.5px; margin-top:5px; line-height:1.7}
+.band-mid{flex:1.15; display:flex; align-items:center; justify-content:center}
+.band-chips{display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%}
+.band-chips .chip{justify-content:center; border-color:rgba(227,180,92,.45); background:rgba(227,180,92,.09); font-size:15px; padding:9px 12px}
+.band-chips .chip .ic{color:var(--gold)}
+.band-arrow{display:flex; align-items:center; color:var(--gold); font-size:22px; flex:none}
+.band-note{text-align:center; margin:18px 0 0; font-size:14.5px; color:#e8d5ae}
+.entrance{
+  margin:34px auto 0; max-width:860px; text-align:center;
+  border:1.5px dashed rgba(150,210,248,.5); border-radius:999px; padding:16px 30px;
+  background:rgba(95,182,232,.07); font-size:15.5px; line-height:1.9;
+}
+.entrance b{color:var(--ice)}
+
+/* ---------- branch (WHAT IF) ---------- */
+.branch-trunk{display:flex; justify-content:center}
+.trunk-card{
+  text-align:center; background:linear-gradient(180deg,#eaf6fe,#c4e7fa); color:#0a2c47;
+  border-radius:18px; padding:18px 44px 16px; box-shadow:0 16px 38px rgba(0,0,0,.4);
+}
+.trunk-card .t-tag{font-size:11.5px; letter-spacing:.34em; color:#2c6b96; font-weight:700}
+.trunk-card .t-main{font-size:clamp(19px,2.8vw,25px); font-weight:700; line-height:1.5; margin-top:3px}
+.branch-bus{position:relative; height:44px; margin:0 16.6%}
+.branch-bus::before{content:""; position:absolute; left:50%; top:0; width:2px; height:22px; background:var(--ice2); transform:translateX(-50%)}
+.branch-bus::after{content:""; position:absolute; left:0; right:0; top:22px; height:2px; background:linear-gradient(90deg,transparent,var(--ice2) 12%,var(--ice2) 88%,transparent)}
+.branch-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.bcard{
+  position:relative; background:linear-gradient(180deg,rgba(20,48,80,.85),rgba(12,32,56,.85));
+  border:1px solid var(--line-soft); border-radius:18px; padding:20px 20px 17px;
+}
+.bcard::before{content:""; position:absolute; left:50%; top:-23px; width:2px; height:22px; background:rgba(95,182,232,.55); transform:translateX(-50%)}
+.bcard .b-to{font-size:12px; letter-spacing:.22em; color:var(--ice); font-weight:700; margin-bottom:9px}
+.bcard .b-head{display:flex; align-items:center; gap:11px; margin-bottom:8px}
+.bcard .b-ic{width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(95,182,232,.14);color:var(--ice);font-size:19px}
+.bcard h4{font-size:16.5px; margin:0; line-height:1.55}
+.bcard p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.85}
+
+/* ---------- zone map ---------- */
+.zones{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.zone{
+  border:1px solid var(--line-soft); border-radius:20px; padding:24px 24px 20px;
+  background:linear-gradient(180deg,rgba(20,48,80,.6),rgba(11,28,49,.65));
+}
+.zone.z-make{background:linear-gradient(180deg,rgba(30,72,115,.65),rgba(13,38,66,.7)); border-color:var(--line)}
+.zone-head{display:flex; align-items:center; gap:13px; margin-bottom:17px}
+.zone-head .z-ic{width:44px;height:44px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(95,182,232,.15);color:var(--ice);font-size:22px}
+.zone-head h4{font-size:21px; margin:0; line-height:1.35}
+.zone-head .z-en{font-size:10.5px; letter-spacing:.3em; color:var(--faint)}
+.zone .chips{display:flex; flex-wrap:wrap; gap:9px}
+</style>
+
+<!-- ================= 01 SEED ================= -->
+<section class="sec reveal" id="seed" data-toc="01|種 ― THE SEED">
+  <div class="sec-head">
+    <span class="ghost" aria-hidden="true">01</span>
+    <span class="sec-tag">01 ― THE SEED</span>
+    <h2>種 ― 世界を生む側と、表現する側</h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="sec-intro">
+    <p>IPは、世界と企画だけでも、作り手の表現だけでも生まれません。ここに、アラズヨの構造を考える上で欠かせない前提があります。</p>
+  </div>
+
+  <div class="canvas venn2" role="img" aria-label="ベン図：原案・原作者／企画・シナリオとクリエイターたちが重なって、IPが生まれる">
+    <div class="circle l"></div><div class="circle r"></div>
+    <div class="vtext l">
+      <div class="vicon"><svg class="ic"><use href="#i-globe"/></svg></div>
+      <h4>原案・原作者／<br>企画・シナリオ</h4>
+      <p>世界を生み出し、<wbr>企画として<wbr>成立させていく。</p>
+    </div>
+    <div class="vtext r">
+      <div class="vicon"><svg class="ic"><use href="#i-users"/></svg></div>
+      <h4>クリエイターたち</h4>
+      <p>音楽・イラスト・映像・声・文章・衣装など、<wbr>多様な作り手が集まり、<wbr>世界を受け取って<wbr>作品として表現し、<wbr>広げていく。</p>
+    </div>
+    <div class="venn-badge"><svg class="ic"><use href="#i-sprout"/></svg><b>IPが生まれる</b></div>
+  </div>
+
+  <div class="caption">
+    <p>世界と企画だけでも、作り手の表現だけでも、IPは成立しません。</p>
+    <p><span class="hl">原案・原作者／企画・シナリオ × クリエイターたち</span>が重なって、初めて種になります。</p>
+    <p>その出会いの入口をどう作るかが、後の「自社投稿基盤」にもつながります。</p>
+  </div>
+
+</section>
+
+<!-- ================= 02 LOOP ================= -->
+<section class="sec reveal" id="loop" data-toc="02|二重の循環">
+  <div class="sec-head">
+    <span class="ghost" aria-hidden="true">02</span>
+    <span class="sec-tag">02 ― THE CYCLE</span>
+    <h2>二重の循環が軸になる</h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="sec-intro">
+    <p>アラズヨの事業構造は、二つの循環で整理できます。主従をはっきりさせることが、このヴィジョンで最も伝えたい点です。</p>
+  </div>
+
+  <h3 class="sub">内側のループ ― 軸</h3>
+  <div class="canvas loop" id="loopCanvas" role="img" aria-label="円環ループ図：種から自社IPへ、仕事が生まれ、クリエイターと協業企業が作り、作品・ファン・実績が増え、IPが育つ循環">
+    <svg class="arcs" id="loopArcs" viewBox="0 0 940 770" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="center">
+      <span class="big">自社IP</span>
+      <span class="sub">（NoWorld または新規IPなど）</span>
+    </div>
+    <div class="step s1">
+      <div class="s-head"><span class="s-num">1</span><h4>種 ― 原案者 ＋ 原作者</h4><svg class="ic s-ic"><use href="#i-sprout"/></svg></div>
+      <p><span class="nb keep">原案・原作者／</span><span class="nb keep">企画・シナリオ ×</span><span class="nb keep">クリエイターたち。</span><span class="nb keep">設定・世界観と</span><span class="nb keep">物語化が重なって、</span><span class="nb keep">種になります。</span></p>
+    </div>
+    <div class="step s2">
+      <div class="s-head"><span class="s-num">2</span><h4>自社IPから<wbr>仕事が<wbr>生まれる</h4><svg class="ic s-ic"><use href="#i-brief"/></svg></div>
+      <p><span class="nb keep">IPの展開</span><span class="nb keep">そのものが</span><span class="nb keep">新しい仕事を</span><span class="nb keep">生み、</span><span class="nb keep">メディア展開</span><span class="nb keep">ごとに</span><span class="nb keep">仕事は</span><span class="nb keep">増えていきます。</span></p>
+    </div>
+    <div class="step s3">
+      <div class="s-head"><span class="s-num">3</span><h4>自社クリエイター ＋<wbr>協業企業が作る</h4><svg class="ic s-ic"><use href="#i-users"/></svg></div>
+      <p><span class="nb">音楽・絵・動画・声・</span><span class="nb">文章・衣装・イベントなど。</span><span class="nb keep">作り手には</span><span class="nb keep">HighLight Tokyo、</span><span class="nb">今後同盟を組む</span><span class="nb">会社を含みます。</span></p>
+    </div>
+    <div class="step s4">
+      <div class="s-head"><span class="s-num">4</span><h4>作品・ファン・<wbr>実績が増える</h4><svg class="ic s-ic"><use href="#i-heart"/></svg></div>
+      <p><span class="nb keep">作品が届き、</span><span class="nb keep">ファンと</span><span class="nb keep">実績が</span><span class="nb keep">積み上がる。</span></p>
+    </div>
+    <div class="step s5">
+      <div class="s-head"><span class="s-num">5</span><h4>IPが育つ</h4><svg class="ic s-ic"><use href="#i-loop"/></svg></div>
+      <p><span class="nb keep">育ったIPから、</span><span class="nb keep">また次の</span><span class="nb keep">仕事が</span><span class="nb keep">生まれる。</span></p>
+    </div>
+  </div>
+
+  <details class="panel" open>
+    <summary><span class="ptag">読み方</span>内側のループは、自社だけで閉じない<svg class="ic chev"><use href="#i-chev"/></svg></summary>
+    <div class="panel-body">
+      <p>内側のループは、自社だけで閉じるものではありません。作り手には自社クリエイターだけでなく、HighLight Tokyoをはじめ、今後一緒に取り組む協業企業・同盟企業も含みます。自社を中心にしながら、信頼できる外のパートナーとも仕事を回せる構造です。</p>
+    </div>
+  </details>
+
+  <h3 class="sub">外側のループ ― 支える力</h3>
+  <div class="fuel-label"><span>↑ 燃料として、内側へ入る</span></div>
+  <div class="band" role="img" aria-label="帯フロー：外部IP・外部クライアント案件から収益・経験・人脈・技術が入り、内側のループを回す燃料になる">
+    <div class="band-flow">
+      <div class="band-card">
+        <svg class="ic"><use href="#i-brief"/></svg>
+        <b>外部IP・外部<br>クライアント案件</b>
+        <small>制作事業として受託する仕事</small>
+      </div>
+      <div class="band-arrow"><svg class="ic"><use href="#i-arrow-r"/></svg></div>
+      <div class="band-mid">
+        <div class="band-chips">
+          <span class="chip"><svg class="ic"><use href="#i-coin"/></svg>収益</span>
+          <span class="chip"><svg class="ic"><use href="#i-chart"/></svg>経験</span>
+          <span class="chip"><svg class="ic"><use href="#i-link"/></svg>人脈</span>
+          <span class="chip"><svg class="ic"><use href="#i-spark"/></svg>技術</span>
+        </div>
+      </div>
+      <div class="band-arrow"><svg class="ic"><use href="#i-arrow-r"/></svg></div>
+      <div class="band-card">
+        <svg class="ic"><use href="#i-sprout"/></svg>
+        <b>内側のループを<br>回す燃料になる</b>
+      </div>
+    </div>
+    <p class="band-note">でも、ここが目的にはなりません。</p>
+  </div>
+
+  <div class="body-p" style="margin-top:30px">
+    <p>外部IPや外部案件の制作事業は、捨てるものではありません。継続して取り組みます。</p>
+    <p>ただし位置づけは明確です。外側のループは、内側のループを支えるための力であり、目的そのものではありません。受託で得た収益はIPを育てる原資になり、外部案件で積んだ経験と技術は自社IPの制作水準を上げ、新しい人脈は将来の協業やメディア展開の相手になり得ます。</p>
+  </div>
+
+  <div class="emphasis">
+    <div class="em-line"></div>
+    <p>軸はあくまで、<span class="hl">自社IPと自社クリエイターによる仕事の循環</span>です。</p>
+  </div>
+
+  <div class="entrance"><b>入口</b> ― 自社投稿基盤などから新しい原作者・クリエイターが入ってくる。<br>それが次のIPの種になります。</div>
+</section>
+
+<!-- ================= 03 WHAT IF ================= -->
+<section class="sec reveal" id="whatif" data-toc="03|WHAT IF">
+  <div class="sec-head">
+    <span class="ghost" aria-hidden="true">03</span>
+    <span class="sec-tag">03</span>
+    <h2>WHAT IF</h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="sec-intro">
+    <p>この循環は、具体例で見ると分かりやすくなります。</p>
+    <p>もしNoWorldがゲームになった場合、1つのIPから次のような仕事が生まれます。</p>
+  </div>
+
+  <div class="canvas canvas-pad" role="img" aria-label="分岐図：NoWorldがゲームになったら、音楽・絵・映像・声・物語・衣装・体験・出版・物販へ仕事が生まれる">
+    <div class="branch-trunk">
+      <div class="trunk-card">
+        <div class="t-tag">WHAT IF</div>
+        <div class="t-main">NoWorldが、ゲームになったら</div>
+      </div>
+    </div>
+    <div class="branch-bus" aria-hidden="true"></div>
+    <div class="branch-grid">
+      <div class="bcard"><div class="b-to">音楽へ</div><div class="b-head"><span class="b-ic"><svg class="ic"><use href="#i-music"/></svg></span><h4>楽曲・BGM</h4></div><p>自社の作曲家・編曲家へ。</p></div>
+      <div class="bcard"><div class="b-to">絵へ</div><div class="b-head"><span class="b-ic"><svg class="ic"><use href="#i-palette"/></svg></span><h4>キャラクター・ジャケットの絵</h4></div><p>自社のイラストレーターへ。</p></div>
+      <div class="bcard"><div class="b-to">映像へ</div><div class="b-head"><span class="b-ic"><svg class="ic"><use href="#i-film"/></svg></span><h4>PV・ムービー</h4></div><p>自社の映像作家へ。</p></div>
+      <div class="bcard"><div class="b-to">声へ</div><div class="b-head"><span class="b-ic"><svg class="ic"><use href="#i-mic"/></svg></span><h4>キャラクターボイス・歌</h4></div><p>自社の声の出演者・歌い手へ。</p></div>
+      <div class="bcard"><div class="b-to">物語へ</div><div class="b-head"><span class="b-ic"><svg class="ic"><use href="#i-pen"/></svg></span><h4>シナリオの土台</h4></div><p>原案者と原作者へ。</p></div>
+      <div class="bcard"><div class="b-to">衣装へ</div><div class="b-head"><span class="b-ic"><svg class="ic"><use href="#i-shirt"/></svg></span><h4>衣装・コスプレ展開</h4></div><p>衣装・コスプレに関わる作り手へ。</p></div>
+      <div class="bcard"><div class="b-to">体験へ</div><div class="b-head"><span class="b-ic"><svg class="ic"><use href="#i-ticket"/></svg></span><h4>発売記念イベント・ライブ・コラボカフェ</h4></div><p>HighLight Tokyoを含む、イベントの作り手へ。</p></div>
+      <div class="bcard"><div class="b-to">出版へ</div><div class="b-head"><span class="b-ic"><svg class="ic"><use href="#i-book"/></svg></span><h4>原作となる小説・漫画</h4></div><p>自社投稿基盤と出版の仕組みへ。</p></div>
+      <div class="bcard"><div class="b-to">物販へ</div><div class="b-head"><span class="b-ic"><svg class="ic"><use href="#i-gift"/></svg></span><h4>グッズ</h4></div><p>デザインから物販まで関わる作り手へ。</p></div>
+    </div>
+  </div>
+
+  <div class="body-p" style="margin-top:34px">
+    <p>外部の大きな会社へ丸ごと発注して終わり、ではありません。1つのIPの展開が、そのまま自社と協業先の仕事、実績、ファンの接点になります。これが「自社で仕事を生み出す」ということの実像です。</p>
+  </div>
+</section>
+
+<!-- ================= 04 ZONES ================= -->
+<section class="sec reveal" id="zones" data-toc="04|職種マップ">
+  <div class="sec-head">
+    <span class="ghost" aria-hidden="true">04</span>
+    <span class="sec-tag">04 ― ROLES</span>
+    <h2>職種マップ ― 音楽は一つの業種</h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="sec-intro">
+    <p>現在のアラズヨは音楽制作から始まっていますが、このヴィジョンの中で音楽は数ある業種の一つにすぎません。</p>
+    <p>対象とするのは、「自社IPから仕事が生まれそうな人材・職種」のすべてです。役割ごとに整理すると、次のようになります。</p>
+  </div>
+
+  <div class="zones" role="img" aria-label="ゾーンマップ：生む、作る、届ける、支えるの4ゾーンと職種チップ。作るゾーンの音楽が強調されている">
+    <div class="zone">
+      <div class="zone-head"><span class="z-ic"><svg class="ic"><use href="#i-sprout"/></svg></span><div><h4>生む</h4><div class="z-en">CREATE THE SEED</div></div></div>
+      <div class="chips">
+        <span class="chip">原案</span><span class="chip">企画</span><span class="chip">シナリオ</span><span class="chip">小説</span><span class="chip">漫画原作</span>
+      </div>
+    </div>
+    <div class="zone z-make">
+      <div class="zone-head"><span class="z-ic"><svg class="ic"><use href="#i-palette"/></svg></span><div><h4>作る</h4><div class="z-en">MAKE</div></div></div>
+      <div class="chips">
+        <span class="chip hot"><svg class="ic"><use href="#i-music"/></svg>音楽</span><span class="chip">イラスト</span><span class="chip">漫画</span><span class="chip">映像・動画</span><span class="chip">声優</span><span class="chip">歌い手</span><span class="chip">VTuber</span><span class="chip">衣装</span><span class="chip">コスプレ</span><span class="chip">ゲーム制作</span><span class="chip">グッズデザイン</span>
+      </div>
+    </div>
+    <div class="zone">
+      <div class="zone-head"><span class="z-ic"><svg class="ic"><use href="#i-send"/></svg></span><div><h4>届ける</h4><div class="z-en">DELIVER</div></div></div>
+      <div class="chips">
+        <span class="chip">配信</span><span class="chip">ライブ</span><span class="chip">イベント</span><span class="chip">コラボカフェ</span><span class="chip">物販</span><span class="chip">投稿基盤の運営</span>
+      </div>
+    </div>
+    <div class="zone">
+      <div class="zone-head"><span class="z-ic"><svg class="ic"><use href="#i-gear"/></svg></span><div><h4>支える</h4><div class="z-en">SUPPORT</div></div></div>
+      <div class="chips">
+        <span class="chip">運営・進行管理</span><span class="chip">営業</span><span class="chip">権利まわり</span><span class="chip">制作管理</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-p" style="margin-top:30px">
+    <p>最初から全職種を自社で抱えるという意味ではありません。IPの展開に合わせて必要な職種を段階的に広げ、自社クリエイターと協業企業で担っていける状態を目指します。</p>
+  </div>
+</section>
+
+<style>
+/* ---------- platform flow ---------- */
+.flow{display:flex; flex-direction:column; align-items:center; gap:0}
+.flow-node{
+  text-align:center; border:1px solid var(--line); border-radius:18px;
+  background:linear-gradient(180deg,rgba(22,52,86,.9),rgba(13,34,58,.9));
+  padding:18px 34px; max-width:640px; width:100%;
+}
+.flow-node .f-tag{font-size:11px; letter-spacing:.26em; color:var(--ice); font-weight:700}
+.flow-node b{display:block; font-size:18.5px; line-height:1.6; margin-top:3px}
+.flow-node p{margin:6px 0 0; font-size:13.5px; color:var(--muted); line-height:1.85}
+.flow-arrow{color:var(--ice2); font-size:22px; padding:7px 0; line-height:1}
+.flow-roles{display:grid; grid-template-columns:1fr 1fr; gap:16px; width:100%}
+.role-card{
+  border:1px solid var(--line-soft); border-radius:18px; padding:22px 24px 18px;
+  background:linear-gradient(180deg,rgba(20,48,80,.75),rgba(12,32,56,.8));
+}
+.role-card .r-head{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+.role-card .r-num{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0a2c47;background:linear-gradient(180deg,#cdeffb,#8fd2f4)}
+.role-card h4{font-size:18px; margin:0}
+.role-card p{margin:0; font-size:14px; line-height:1.9; color:#d7e8f5}
+.flow-branch{
+  width:100%; border:1.5px dashed rgba(150,210,248,.45); border-radius:18px;
+  padding:18px 26px; background:rgba(95,182,232,.05); text-align:center;
+}
+.flow-branch .f-tag{font-size:11px; letter-spacing:.26em; color:var(--ice); font-weight:700}
+.flow-branch p{margin:7px auto 0; max-width:720px; font-size:14.5px; line-height:1.95}
+
+/* ---------- venn 3 ----------
+   Geometry (canvas width = 100 units, height = 82.6): circles are
+   49 wide with centres at (28,26), (72,26) and (50,56); every text
+   block is centred exactly on its circle centre. The overlap is
+   shallower and the canvas taller than before so the longer
+   クリエイター・アーティスト block clears the centre badge at
+   (50,36) and the other blocks. Percentages below convert those
+   centre coordinates into top/left of the canvas box. */
+.venn3{aspect-ratio:940/776}
+.venn3 .circle{
+  position:absolute; width:49%; aspect-ratio:1; border-radius:50%;
+  border:1.5px solid rgba(150,210,248,.5);
+  background:radial-gradient(circle at 42% 38%, rgba(95,182,232,.18), rgba(60,130,195,.06) 70%);
+}
+.venn3 .circle.c-music{left:3.5%; top:1.8%}
+.venn3 .circle.c-ip{right:3.5%; top:1.8%}
+.venn3 .circle.c-event{left:50%; top:38.2%; transform:translateX(-50%)}
+.venn3 .vtext{position:absolute; width:28.5%; text-align:center; z-index:2; transform:translate(-50%,-50%)}
+.venn3 .vtext.t-music{left:28%; top:31.5%}
+.venn3 .vtext.t-ip{left:72%; top:31.5%}
+.venn3 .vtext.t-event{left:50%; top:67.8%}
+.venn3 .vicon{width:48px;height:48px;border-radius:50%;margin:0 auto 11px;display:flex;align-items:center;justify-content:center;background:rgba(10,32,56,.9);border:1px solid var(--line);color:var(--ice);font-size:20px}
+.venn3 h4{font-size:19px; margin:0 0 8px; line-height:1.5; white-space:nowrap}
+.venn3 .vtext p{margin:0; font-size:13px; line-height:1.85; color:#d7e8f5}
+.venn3 .vtext p .nb{display:inline-block; white-space:nowrap}
+.venn3 .v3-br{display:none}
+.venn3 .venn-badge{top:43.6%; width:124px; height:124px}
+
+/* ---------- concentric ---------- */
+.future{display:grid; grid-template-columns:440px 1fr; gap:30px; align-items:start}
+.rings{position:relative; aspect-ratio:1; max-width:440px; margin:6px auto 0; width:100%}
+.rings .ring{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; border:1.5px solid rgba(150,210,248,.4)}
+.rings .ring.r4{width:98%; aspect-ratio:1; border-style:dashed; background:radial-gradient(circle,transparent 62%,rgba(70,150,215,.05))}
+.rings .ring.r3{width:74%; aspect-ratio:1; background:radial-gradient(circle,transparent 55%,rgba(70,150,215,.07))}
+.rings .ring.r2{width:51%; aspect-ratio:1; background:radial-gradient(circle,transparent 48%,rgba(80,165,225,.10))}
+.rings .core{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:31%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#cdeffb,#8fd2f4 60%,#5fb0e2);
+  color:#0a2c47; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  box-shadow:0 0 54px rgba(95,182,232,.35);
+}
+.rings .core b{font-size:19px; line-height:1.4}
+.rings .core span{font-size:12px; color:#14486e}
+.rings .rnum{
+  position:absolute; left:50%; transform:translate(-50%,-50%); z-index:3;
+  width:27px; height:27px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:13.5px; font-weight:700; color:var(--ice);
+  background:#0b2742; border:1.5px solid var(--ice2);
+}
+.rings .rnum.n1{top:34.5%} .rings .rnum.n2{top:24.5%} .rings .rnum.n3{top:13%} .rings .rnum.n4{top:1%}
+.stage-list{display:flex; flex-direction:column; gap:14px}
+.stage{
+  display:flex; gap:16px; border:1px solid var(--line-soft); border-radius:18px;
+  padding:20px 22px 17px; background:linear-gradient(180deg,rgba(20,48,80,.6),rgba(11,28,49,.65));
+}
+.stage.s-now{border-color:var(--line); background:linear-gradient(180deg,rgba(30,72,115,.65),rgba(13,38,66,.7))}
+.stage .s-num{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:#0a2c47;background:linear-gradient(180deg,#cdeffb,#8fd2f4)}
+.stage h4{font-size:17.5px; margin:2px 0 7px; display:flex; align-items:center; gap:11px; flex-wrap:wrap; line-height:1.55}
+.stage p{margin:0; font-size:14.5px; line-height:1.9; color:#d7e8f5}
+.stage .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:13px}
+.stage .chip{font-size:13px; padding:5px 13px}
+.here-badge{font-size:11px; font-weight:700; letter-spacing:.12em; color:#0a2c47; background:var(--ice); border-radius:999px; padding:2px 11px}
+
+/* ---------- now ---------- */
+.now-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:28px 0}
+.now-card{
+  border:1px solid var(--line-soft); border-radius:18px; padding:22px 22px 18px;
+  background:linear-gradient(180deg,rgba(20,48,80,.6),rgba(11,28,49,.65));
+}
+.now-card .n-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(95,182,232,.15);color:var(--ice);font-size:20px;margin-bottom:13px}
+.now-card p{margin:0; font-size:14.5px; line-height:1.95}
+footer{margin-top:56px; text-align:center; color:var(--faint); font-size:13.5px; letter-spacing:.14em}
+footer .f-rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin-bottom:26px}
+
+/* ---------- responsive: diagrams unfold ---------- */
+@media(max-width:900px){
+  .future{grid-template-columns:1fr}
+  .rings{max-width:380px}
+  .branch-grid{grid-template-columns:1fr 1fr}
+  .branch-bus{margin:0 25%}
+  .now-cards{grid-template-columns:1fr}
+}
+@media(max-width:1023px){
+  /* loop -> vertical flow (cards would crowd the centre circle below this) */
+  .loop{aspect-ratio:auto; display:flex; flex-direction:column; gap:14px; padding:28px 20px}
+  .loop svg.arcs{display:none}
+  .loop .center{position:relative; left:auto; top:auto; transform:none; margin:0 auto 8px}
+  .loop .center::after{inset:-18px}
+  .step{position:relative; left:auto !important; top:auto !important; transform:none; width:100%}
+  .step:not(:last-child)::after{
+    content:""; position:absolute; left:33px; bottom:-15px; width:2px; height:15px;
+    background:linear-gradient(180deg,var(--ice2),rgba(95,182,232,.25));
+  }
+  /* phrase chunks only bind where the card is narrow; keep the rest intact */
+  .step p .nb{display:inline}
+  .step p .nb.keep{display:inline-block}
+  /* venn2 -> stacked circles: each block stays centred on its circle,
+     centres --s apart so the badge clears both blocks */
+  .venn2{aspect-ratio:auto; --d:min(400px,calc(100vw - 120px)); --s:356px; --hb:182px;
+    height:calc(var(--d) + var(--s) + 50px)}
+  .venn2 .circle{width:var(--d); height:var(--d); aspect-ratio:auto; transform:none;
+    margin-left:calc(var(--d) / -2)}
+  .venn2 .circle.l{left:50%; top:24px}
+  .venn2 .circle.r{left:50%; right:auto; top:auto; bottom:24px}
+  .venn2 .vtext{width:min(280px,86vw); height:var(--hb)}
+  .venn2 .vtext.l{left:50%; top:calc(24px + var(--d) / 2)}
+  .venn2 .vtext.r{left:50%; top:calc(24px + var(--d) / 2 + var(--s))}
+  .venn2 .vicon{width:48px; height:48px; margin-bottom:11px; font-size:20px}
+  .venn2 h4{font-size:20px; margin-bottom:9px}
+  .venn2 .vtext p{font-size:14px; line-height:1.9}
+  /* venn3 at tablet widths: smaller type/badge, wider text blocks,
+     and the long third line folds at the phrase boundary
+     (コンテンツ制作と / VTuber・アーティスト活動) so the block
+     still clears the centre badge */
+  .venn3 .vtext{width:36%}
+  .venn3 .vtext.t-event{width:42%}
+  .venn3 .vicon{width:42px; height:42px; margin-bottom:9px; font-size:18px}
+  .venn3 h4{font-size:16.5px; margin-bottom:7px}
+  .venn3 .vtext p{font-size:12.5px; line-height:1.8}
+  .venn3 .v3-br{display:block}
+  .venn3 .venn-badge{width:100px; height:100px}
+  .venn3 .venn-badge b{font-size:16px}
+}
+@media(max-width:860px){
+  .venn3 .vicon{width:38px; height:38px; font-size:17px}
+  .venn3 h4{font-size:15.5px}
+  .venn3 .vtext p{font-size:12px}
+  .venn3 .venn-badge{width:92px; height:92px}
+  .venn3 .venn-badge b{font-size:15px}
+}
+@media(max-width:860px){
+  .loop .center{width:210px; height:210px}
+  .loop .center .big{font-size:30px}
+}
+@media(max-width:720px){
+  body{font-size:15.5px}
+  main{padding-left:16px; padding-right:16px}
+  .hero{padding-top:52px}
+  .sec{margin-top:84px}
+  .sec-head .ghost{font-size:84px; top:-42px}
+  .canvas-pad{padding:26px 18px}
+  /* radial -> center + chip grid */
+  .radial{aspect-ratio:auto; display:grid; grid-template-columns:1fr 1fr; gap:11px; padding:30px 18px 26px}
+  .radial svg.wires{display:none}
+  .radial .center{position:relative; left:auto; top:auto; transform:none; grid-column:1/-1; margin:0 auto 14px; width:216px; height:216px}
+  .radial .center .big{font-size:31px}
+  .rchip{position:relative; left:auto !important; top:auto !important; transform:none; justify-content:center; font-size:13.5px; padding:11px 8px; white-space:normal; text-align:center; line-height:1.5}
+  .rchip.hot{grid-column:1/-1; font-size:15px}
+  /* venn2 stacked circles, phone sizing */
+  .venn2{--d:min(336px,calc(100vw - 52px)); --s:292px; --hb:156px;
+    height:calc(var(--d) + var(--s) + 42px)}
+  .venn2 .circle.l{top:20px}
+  .venn2 .circle.r{bottom:20px}
+  .venn2 .vtext.l{top:calc(20px + var(--d) / 2)}
+  .venn2 .vtext.r{top:calc(20px + var(--d) / 2 + var(--s))}
+  .venn2 .vicon{width:42px; height:42px; margin-bottom:8px; font-size:19px}
+  .venn2 h4{font-size:16.5px; margin-bottom:7px}
+  .venn2 .vtext p{font-size:13.5px; line-height:1.85}
+  .venn2 .venn-badge{width:104px; height:104px}
+  .venn2 .venn-badge b{font-size:15px}
+  /* band -> vertical */
+  .band{padding:24px 18px 18px}
+  .band-flow{flex-direction:column; align-items:stretch}
+  .band-arrow{justify-content:center; transform:rotate(90deg); padding:2px 0}
+  .entrance{border-radius:22px; padding:16px 20px}
+  .entrance br{display:none}
+  /* branch */
+  .branch-grid{grid-template-columns:1fr}
+  .branch-bus{margin:0 50%}
+  .bcard::before{display:none}
+  .branch-grid{gap:12px}
+  /* zones */
+  .zones{grid-template-columns:1fr}
+  /* flow */
+  .flow-roles{grid-template-columns:1fr}
+  .flow-node{padding:16px 20px}
+  /* venn3 -> panels */
+  .venn3{aspect-ratio:auto; display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:24px 16px}
+  .venn3 .circle{display:none}
+  .venn3 .vtext{position:relative; left:auto !important; top:auto !important; transform:none; width:auto;
+    border:1px solid rgba(150,210,248,.45); border-radius:20px; padding:20px 14px 17px;
+    background:radial-gradient(circle at 50% 0%, rgba(95,182,232,.16), rgba(60,130,195,.05) 75%)}
+  .venn3 .vtext.t-event{grid-column:1/-1; width:auto}
+  /* the long クリエイター・アーティスト block gets a full-width
+     panel so its lines stay whole; IP and the badge share the
+     next row, the event panel closes full-width */
+  .venn3 .vtext.t-music{grid-column:1/-1}
+  .venn3 .vtext.t-ip{align-self:stretch; display:flex; flex-direction:column; justify-content:center}
+  .venn3 .v3-br{display:none}
+  .venn3 .vicon{width:44px; height:44px; margin-bottom:10px; font-size:19px}
+  .venn3 h4{font-size:17px}
+  .venn3 .vtext p{font-size:13px; line-height:1.85}
+  .venn3 .venn-badge{position:relative; left:auto; top:auto; transform:none; margin:2px auto; width:104px; height:104px; align-self:center; justify-self:center}
+  .venn3 .venn-badge b{font-size:16px}
+  .trunk-card{padding:16px 20px 14px}
+  .mock-badge{top:10px; right:10px; font-size:10.5px; padding:4px 10px}
+}
+@media(max-width:560px){
+  /* venn3 panels stack full-width so no line folds mid-phrase */
+  .venn3{grid-template-columns:1fr}
+  .venn3 .vtext.t-music,.venn3 .vtext.t-ip,.venn3 .vtext.t-event{grid-column:auto; width:auto}
+}
+</style>
+
+<!-- ================= 05 PLATFORM ================= -->
+<section class="sec reveal" id="platform" data-toc="05|自社投稿基盤">
+  <div class="sec-head">
+    <span class="ghost" aria-hidden="true">05</span>
+    <span class="sec-tag">05 ― PLATFORM</span>
+    <h2>自社出版／自社投稿基盤 ― 発掘と種まきの仕組み</h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="sec-intro">
+    <p>循環を持続させるには、仕事を回すだけでなく、次の作り手と次のIPの種が入り続ける入口が必要です。</p>
+    <p>その入口として構想しているのが、自社で運営する投稿基盤です。小説や漫画を誰もが投稿し、公開し、読者と出会える場を自社で持ちます。</p>
+    <p>この基盤には、二つの役割があります。</p>
+  </div>
+
+  <div class="canvas canvas-pad" role="img" aria-label="フロー図：投稿基盤からクリエイターの発掘とIPの種まきが生まれ、内側のループの種へつながる。出版が別軸事業になり得る分岐もある">
+    <div class="flow">
+      <div class="flow-node">
+        <span class="f-tag">入口</span>
+        <b>自社投稿基盤</b>
+        <p>小説や漫画を誰もが投稿し、公開し、読者と出会える場</p>
+      </div>
+      <div class="flow-arrow"><svg class="ic"><use href="#i-arrow-d"/></svg></div>
+      <div class="flow-roles">
+        <div class="role-card">
+          <div class="r-head"><span class="r-num">1</span><h4>クリエイターの発掘</h4></div>
+          <p>投稿者の中から、原作者、作家、漫画家、イラストレーターなど、将来一緒にIPを作る作り手を見つける</p>
+        </div>
+        <div class="role-card">
+          <div class="r-head"><span class="r-num">2</span><h4>IPの種まき</h4></div>
+          <p>投稿された物語や設定そのものが、原案者との協働や編集を経て、新しい自社IPの種になる</p>
+        </div>
+      </div>
+      <div class="flow-arrow"><svg class="ic"><use href="#i-arrow-d"/></svg></div>
+      <div class="flow-node">
+        <span class="f-tag">内側のループへ</span>
+        <b>次のIPの「種」になる</b>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">┊</div>
+      <div class="flow-branch">
+        <span class="f-tag">分岐 ― 出版が別軸事業になり得る</span>
+        <p>集英社や講談社など、自社から漫画や小説などが連載できれば別軸の事業展開もあり得るかなと思ってます（ハイズミ）</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="emphasis">
+    <div class="em-line"></div>
+    <p>つまり投稿基盤は、単なる発表の場ではありません。<br>
+    内側のループの最初にある「種」を、外部から偶然に頼るのではなく、<span class="hl">自社の仕組みとして生み出し続けるための装置</span>です。</p>
+  </div>
+</section>
+
+<!-- ================= 06 HLT ================= -->
+<section class="sec reveal" id="hlt" data-toc="06|HLTとの合体点">
+  <div class="sec-head">
+    <span class="ghost" aria-hidden="true">06</span>
+    <span class="sec-tag">06 ― WITH HLT</span>
+    <h2>HighLight Tokyoとの合体点</h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="sec-intro">
+    <p>この循環の中で、HighLight Tokyoのイベント事業は重要な位置を占めます。</p>
+    <p>IPは作品を作るだけでは育ちません。ライブ、展示、ポップアップ、コラボカフェなど、ファンが実際に体験し、参加できる場が必要です。その「届ける」出口をグループ内に持っていることは、アラズヨの循環を外注に頼らずに回すための強みになります。</p>
+  </div>
+
+  <div class="canvas venn3" role="img" aria-label="3円ベン図：クリエイター・アーティスト、IP、イベントが重なり、中心で循環する">
+    <div class="circle c-music"></div><div class="circle c-ip"></div><div class="circle c-event"></div>
+    <div class="vtext t-music">
+      <div class="vicon"><svg class="ic"><use href="#i-music"/></svg></div>
+      <h4>クリエイター・アーティスト</h4>
+      <p>アラズヨの制作事業<br><span class="nb">コンテンツ制作と</span><br class="v3-br"><span class="nb">VTuber・アーティスト活動</span></p>
+    </div>
+    <div class="vtext t-ip">
+      <div class="vicon"><svg class="ic"><use href="#i-target"/></svg></div>
+      <h4>IP</h4>
+      <p>NoWorldを起点とする自社IP<br>仕事とファンを生む中心</p>
+    </div>
+    <div class="venn-badge"><svg class="ic"><use href="#i-loop"/></svg><b>循環</b></div>
+    <div class="vtext t-event">
+      <div class="vicon"><svg class="ic"><use href="#i-ticket"/></svg></div>
+      <h4>イベント</h4>
+      <p>HighLight Tokyoのイベント事業<br>ファンが体験する「届ける」出口</p>
+    </div>
+  </div>
+
+  <details class="panel" open>
+    <summary><span class="ptag">補足</span>育つほど、互いに仕事が生まれる<svg class="ic chev"><use href="#i-chev"/></svg></summary>
+    <div class="panel-body">
+      <p>逆に言えば、アラズヨのIPが育つほど、イベントや物販などHighLight Tokyo側にも仕事と集客の機会が生まれます。音楽とIPとイベントは、別々の事業ではなく、一つの循環の中で互いを育てる関係です。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================= 07 FUTURE ================= -->
+<section class="sec reveal" id="future" data-toc="07|未来像">
+  <div class="sec-head">
+    <span class="ghost" aria-hidden="true">07</span>
+    <span class="sec-tag">07 ― FUTURE</span>
+    <h2>未来像の広がり方</h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="sec-intro">
+    <p>大きな構想ですが、一度に実現するものではありません。以下は、未来像がどのように広がっていくかを示すイメージです。実施計画や約束ではなく、時期や順番を詰める対象でもありません。</p>
+  </div>
+
+  <div class="canvas canvas-pad">
+    <div class="future">
+      <div class="rings" role="img" aria-label="同心円図：中心の現在地・音楽中心から、小さな展開、仕組み、大きなメディア展開へ広がる">
+        <div class="ring r4"></div><div class="ring r3"></div><div class="ring r2"></div>
+        <div class="core"><b>現在地</b><span>音楽中心</span></div>
+        <span class="rnum n1">1</span><span class="rnum n2">2</span><span class="rnum n3">3</span><span class="rnum n4">4</span>
+      </div>
+      <div class="stage-list">
+        <div class="stage s-now">
+          <span class="s-num">1</span>
+          <div>
+            <h4>現在地 ― 音楽を中心にした姿<span class="here-badge">今ここ</span></h4>
+            <p>音楽IPとしてのNoWorld運用と、音楽制作の受託事業を中心にした状態</p>
+            <div class="chips">
+              <span class="chip">受託事業を土台に</span>
+              <span class="chip">NoWorldをアーティスト／VTuberとして運用</span>
+              <span class="chip">体制・ルールづくり</span>
+            </div>
+          </div>
+        </div>
+        <div class="stage">
+          <span class="s-num">2</span>
+          <div>
+            <h4>小さな展開</h4>
+            <p>小説、漫画、映像など、さまざまなメディアへ展開が広がっていく姿</p>
+          </div>
+        </div>
+        <div class="stage">
+          <span class="s-num">3</span>
+          <div>
+            <h4>仕組み</h4>
+            <p>自社投稿基盤による発掘や、イベントとの連動も含めて循環が回っていく姿</p>
+          </div>
+        </div>
+        <div class="stage">
+          <span class="s-num">4</span>
+          <div>
+            <h4>大きなメディア展開</h4>
+            <p>ゲームやアニメ級の大きなメディア展開でも、主要な仕事が自社と協業先の循環の中で生まれる状態</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 NOW ================= -->
+<section class="sec reveal" id="now" data-toc="08|現在地">
+  <div class="sec-head">
+    <span class="ghost" aria-hidden="true">08</span>
+    <span class="sec-tag">08 ― NOW</span>
+    <h2>現在地</h2>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="sec-intro">
+    <p>今のアラズヨは、上のイメージで言えば、まず音楽を中心にした部分にいます。計画上の進捗を示すものではなく、現在位置を伝えるための説明です。</p>
+  </div>
+
+  <div class="now-cards">
+    <div class="now-card">
+      <div class="n-ic"><svg class="ic"><use href="#i-brief"/></svg></div>
+      <p>音楽制作の受託事業（B2B）を事業の土台として運営していること</p>
+    </div>
+    <div class="now-card">
+      <div class="n-ic"><svg class="ic"><use href="#i-music"/></svg></div>
+      <p>NoWorldをアーティスト／VTuberとして運用し、IPの起点を育てていること</p>
+    </div>
+    <div class="now-card">
+      <div class="n-ic"><svg class="ic"><use href="#i-users"/></svg></div>
+      <p>クリエイターが安心して関われる体制やルールづくりを進めていること</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-rule"></div>
+  アラズヨ／ARAZUYO ― ヴィジョンボード
+</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section[data-toc]"));
+
+  /* build TOC (rail + sheet) */
+  var rail = document.getElementById("tocRail");
+  var sheet = document.getElementById("tocSheet");
+  var now = document.getElementById("tocNow");
+  var links = [];
+  sections.forEach(function(sec){
+    var parts = sec.getAttribute("data-toc").split("|");
+    var li = document.createElement("li");
+    var a = document.createElement("a");
+    a.href = "#" + sec.id;
+    a.innerHTML = '<span class="n"></span><span></span>';
+    a.children[0].textContent = parts[0];
+    a.children[1].textContent = parts[1];
+    li.appendChild(a); rail.appendChild(li);
+    var b = a.cloneNode(true);
+    sheet.appendChild(b);
+    links.push({sec:sec, num:parts[0], name:parts[1], els:[a,b]});
+  });
+
+  function setActive(id){
+    links.forEach(function(l){
+      var on = l.sec.id === id;
+      l.els.forEach(function(el){ el.classList.toggle("active", on); });
+      if(on) now.innerHTML = "";
+      if(on){
+        var bold = document.createElement("b"); bold.textContent = l.num;
+        now.appendChild(bold);
+        now.appendChild(document.createTextNode(l.name));
+      }
+    });
+  }
+  setActive("top");
+
+  /* scrollspy */
+  if("IntersectionObserver" in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting) setActive(e.target.id); });
+    }, {rootMargin:"-38% 0px -55% 0px"});
+    sections.forEach(function(s){ spy.observe(s); });
+
+  }
+
+  /* entrance animation: each diagram appears in the order its
+     meaning reads (centre -> items, circles -> badge, steps 1 -> 5,
+     left -> chips -> right, trunk -> cards, inner ring -> outer).
+     Runs only when the head script opted in (IntersectionObserver
+     present, no reduced-motion request); otherwise the page is
+     simply shown as-is. Each element animates once. */
+  if(window.__animFallback){ clearTimeout(window.__animFallback); }
+  if(document.documentElement.classList.contains("anim")){
+    var mark = function(selector, stagger, base, popClass){
+      document.querySelectorAll(selector).forEach(function(el, i){
+        if(el.classList.contains("anim-item")) return;
+        el.classList.add("anim-item");
+        if(popClass) el.classList.add(popClass);
+        el.style.setProperty("--d", Math.min(base + i * stagger, 650) + "ms");
+      });
+    };
+    /* hero + radial diagram: centre first, then the items */
+    mark(".hero .kicker, .hero h1, .hero .h1-rule", 90, 0);
+    mark(".radial .center", 0, 60, "anim-pop");
+    mark(".radial svg.wires", 0, 200);
+    mark(".radial .rchip", 55, 260);
+    /* section furniture */
+    mark(".sec-head", 0, 0);
+    mark(".sec-intro", 0, 90);
+    mark("h3.sub, .emphasis, .body-p, .entrance, .fuel-label, footer", 0, 0);
+    mark("details.panel", 0, 0, "anim-move");
+    mark(".caption p", 90, 60);
+    /* venn 2: circles, then their text, then the badge */
+    mark(".venn2 .circle", 130, 0, "anim-soft");
+    mark(".venn2 .vtext", 130, 220);
+    mark(".venn2 .venn-badge", 0, 520, "anim-pop");
+    /* loop: orbit, centre, then steps 1 -> 5 */
+    mark(".loop svg.arcs", 0, 0);
+    mark(".loop .center", 0, 80, "anim-pop");
+    mark(".loop .step", 130, 240);
+    /* outer-loop band: left card -> arrows/chips -> right card */
+    mark(".band-card, .band-arrow, .band-chips .chip, .band-note", 70, 0);
+    /* branch: trunk, then cards */
+    mark(".branch-trunk", 0, 0, "anim-soft");
+    mark(".branch-bus", 0, 100);
+    mark(".branch-grid .bcard", 80, 190);
+    /* zone map, zone by zone */
+    mark(".zones .zone", 110, 0);
+    /* platform flow, top to bottom */
+    mark(".flow-node, .flow-arrow, .flow-roles .role-card, .flow-branch", 100, 0);
+    /* venn 3: circles, then their text, then the badge */
+    mark(".venn3 .circle", 130, 0, "anim-soft");
+    mark(".venn3 .vtext", 130, 240);
+    mark(".venn3 .venn-badge", 0, 560, "anim-pop");
+    /* concentric rings: core, then inner -> outer, then numbers */
+    mark(".rings .core", 0, 0, "anim-pop");
+    mark(".rings .ring.r2", 0, 150, "anim-soft");
+    mark(".rings .ring.r3", 0, 280, "anim-soft");
+    mark(".rings .ring.r4", 0, 410, "anim-soft");
+    mark(".rings .rnum", 90, 500, "anim-pop");
+    mark(".stage-list .stage", 120, 80);
+    /* current-position cards */
+    mark(".now-cards .now-card", 110, 0);
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:0.1, rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll(".anim-item").forEach(function(el){ io.observe(el); });
+  }
+
+  /* mobile TOC toggle */
+  var toggle = document.getElementById("tocToggle");
+  toggle.addEventListener("click", function(){
+    var open = sheet.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  sheet.addEventListener("click", function(e){
+    if(e.target.closest("a")){
+      sheet.classList.remove("open");
+      toggle.setAttribute("aria-expanded","false");
+    }
+  });
+
+  /* loop arcs: ellipse orbit, arrowhead pointing at next step */
+  var svg = document.getElementById("loopArcs");
+  if(svg){
+    var NS = "http://www.w3.org/2000/svg";
+    var cx = 470, cy = 385, rx = 307, ry = 262;
+    var angles = [-90, -18, 54, 126, 198]; /* step centers, degrees */
+    var shades = ["#7cc7ee","#63b6e8","#4ea6de","#63b6e8","#8fd2f4"];
+    function pt(deg){
+      var r = deg * Math.PI / 180;
+      return [cx + rx * Math.cos(r), cy + ry * Math.sin(r)];
+    }
+    /* faint full orbit */
+    var orbit = document.createElementNS(NS,"ellipse");
+    orbit.setAttribute("cx",cx); orbit.setAttribute("cy",cy);
+    orbit.setAttribute("rx",rx); orbit.setAttribute("ry",ry);
+    orbit.setAttribute("fill","none");
+    orbit.setAttribute("stroke","rgba(150,210,248,.18)");
+    orbit.setAttribute("stroke-width","1.5");
+    orbit.setAttribute("stroke-dasharray","3 7");
+    svg.appendChild(orbit);
+
+    for(var i=0;i<5;i++){
+      var a0 = angles[i] + 26;
+      var a1 = angles[(i+1)%5] + (i===4 ? 360 : 0) - 26;
+      var p0 = pt(a0), p1 = pt(a1);
+      var path = document.createElementNS(NS,"path");
+      path.setAttribute("d","M"+p0[0].toFixed(1)+" "+p0[1].toFixed(1)+
+        " A"+rx+" "+ry+" 0 0 1 "+p1[0].toFixed(1)+" "+p1[1].toFixed(1));
+      path.setAttribute("fill","none");
+      path.setAttribute("stroke",shades[i]);
+      path.setAttribute("stroke-width","7");
+      path.setAttribute("stroke-linecap","round");
+      path.setAttribute("opacity","0.92");
+      svg.appendChild(path);
+      /* arrowhead at end, tangent direction */
+      var r1 = a1 * Math.PI / 180;
+      var tx = -rx * Math.sin(r1), ty = ry * Math.cos(r1);
+      var tl = Math.sqrt(tx*tx + ty*ty); tx/=tl; ty/=tl;
+      var nx = -ty, ny = tx, L = 21, W = 10.5;
+      var tip = [p1[0] + tx*L*0.55, p1[1] + ty*L*0.55];
+      var b1 = [p1[0] - tx*L*0.45 + nx*W, p1[1] - ty*L*0.45 + ny*W];
+      var b2 = [p1[0] - tx*L*0.45 - nx*W, p1[1] - ty*L*0.45 - ny*W];
+      var head = document.createElementNS(NS,"polygon");
+      head.setAttribute("points",
+        tip[0].toFixed(1)+","+tip[1].toFixed(1)+" "+
+        b1[0].toFixed(1)+","+b1[1].toFixed(1)+" "+
+        b2[0].toFixed(1)+","+b2[1].toFixed(1));
+      head.setAttribute("fill",shades[i]);
+      svg.appendChild(head);
+    }
+  }
+})();
+</script>
+</body>
+</html>
