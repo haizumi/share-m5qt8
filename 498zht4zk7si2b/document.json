@@ -914,7 +914,7 @@
       "width": "full",
       "align": "center",
       "rounded": true,
-      "clickAction": "none",
+      "clickAction": "zoom",
       "clickUrl": ""
     },
     {
@@ -1138,7 +1138,7 @@
           ]
         }
       ],
-      "initialOpen": true
+      "initialOpen": false
     },
     {
       "id": "ky6kquvmy8c6ktp",

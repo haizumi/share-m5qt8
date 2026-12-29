@@ -307,8 +307,158 @@ qsa(document, "[data-x-bili]").forEach(function(el){
     openBiliOverlay(el.getAttribute("data-x-bili")||"", el.getAttribute("data-x-bili-page")||"", el.getAttribute("data-x-bili-title")||"");
   });
 });
+// 画像の拡大表示（data-x-zoom）：プレビューの Lightbox と同じ見た目・操作で開く。
+// 要素自体は画像へのリンクにしてあるため、JSが効かない環境では画像そのものが
+// 開き、行き止まりにならない。表示する画像はクリック時点で内側の img から取る：
+// 分離パッケージでは media/... へ、単体HTMLでは x-media: 解決後の data URI へ
+// 差し替わっているため、別属性に元の参照を持つと書き換えから漏れて壊れる。
+// 前へ／次への対象は同じブロック内で表示中の拡大対象だけに限る（ポートフォリオの
+// リスト形／グリッド形の二重DOMや、タブ・ページ送りで隠れた項目を数えない）。
+var zoomOverlay=null, zoomImg=null, zoomCaption=null, zoomPrevBtn=null, zoomNextBtn=null, zoomCount=null, zoomCloseBtn=null;
+var zoomItems=[], zoomIdx=0, zoomReturnFocus=null, zoomPrevOverflow="";
+function zoomVisible(el){
+  if(!el) return false;
+  var s=window.getComputedStyle ? window.getComputedStyle(el) : null;
+  if(s && (s.display==="none" || s.visibility==="hidden")) return false;
+  var r=el.getBoundingClientRect();
+  return r.width>0 && r.height>0;
+}
+function zoomItemOf(el){
+  var img=el.querySelector ? el.querySelector("img") : null;
+  var src=img ? (img.getAttribute("src")||"") : (el.getAttribute("href")||"");
+  return { el:el, src:xmResolve(src), caption:el.getAttribute("data-x-zoom-caption")||"", alt:img ? (img.getAttribute("alt")||"") : "" };
+}
+function ensureZoomOverlay(){
+  if(zoomOverlay) return;
+  zoomOverlay=document.createElement("div");
+  zoomOverlay.setAttribute("role", "dialog");
+  zoomOverlay.setAttribute("aria-modal", "true");
+  zoomOverlay.setAttribute("aria-label", "画像の拡大表示");
+  zoomOverlay.style.cssText="position:fixed;inset:0;z-index:96;background:rgba(10,10,12,.88);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:12px;";
+  zoomImg=document.createElement("img");
+  zoomImg.style.cssText="max-width:100%;max-height:74vh;object-fit:contain;border-radius:10px;background:#111;";
+  zoomCaption=document.createElement("p");
+  zoomCaption.setAttribute("aria-live", "polite");
+  zoomCaption.style.cssText="color:#f3f4f6;font-size:15px;line-height:1.7;white-space:pre-wrap;text-align:center;margin:0;max-width:720px;display:none;";
+  var row=document.createElement("div");
+  row.style.cssText="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;";
+  var btnCss="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;";
+  zoomPrevBtn=document.createElement("button");
+  zoomPrevBtn.type="button";
+  zoomPrevBtn.textContent="← 前へ";
+  zoomPrevBtn.setAttribute("aria-label", "前の画像を見る");
+  zoomPrevBtn.style.cssText=btnCss;
+  zoomPrevBtn.addEventListener("click", function(){ navZoom(-1); });
+  zoomCount=document.createElement("span");
+  zoomCount.style.cssText="color:#d1d5db;font-size:14px;font-weight:700;";
+  zoomNextBtn=document.createElement("button");
+  zoomNextBtn.type="button";
+  zoomNextBtn.textContent="次へ →";
+  zoomNextBtn.setAttribute("aria-label", "次の画像を見る");
+  zoomNextBtn.style.cssText=btnCss;
+  zoomNextBtn.addEventListener("click", function(){ navZoom(1); });
+  zoomCloseBtn=document.createElement("button");
+  zoomCloseBtn.type="button";
+  zoomCloseBtn.textContent="閉じる";
+  zoomCloseBtn.setAttribute("aria-label", "拡大表示を閉じる");
+  zoomCloseBtn.style.cssText="background:#fff;color:#111;border:1px solid #fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:15px;cursor:pointer;";
+  zoomCloseBtn.addEventListener("click", closeZoomOverlay);
+  row.appendChild(zoomPrevBtn);
+  row.appendChild(zoomCount);
+  row.appendChild(zoomNextBtn);
+  row.appendChild(zoomCloseBtn);
+  zoomOverlay.appendChild(zoomImg);
+  zoomOverlay.appendChild(zoomCaption);
+  zoomOverlay.appendChild(row);
+  zoomOverlay.addEventListener("click", function(e){ if(e.target===zoomOverlay) closeZoomOverlay(); });
+  document.body.appendChild(zoomOverlay);
+}
+function renderZoom(){
+  var cur=zoomItems[zoomIdx];
+  if(!cur) return;
+  zoomImg.src=cur.src;
+  zoomImg.alt=cur.alt||"";
+  if(cur.caption){ zoomCaption.textContent=cur.caption; zoomCaption.style.display=""; }
+  else { zoomCaption.textContent=""; zoomCaption.style.display="none"; }
+  var multi=zoomItems.length>1;
+  zoomPrevBtn.style.display=multi ? "" : "none";
+  zoomNextBtn.style.display=multi ? "" : "none";
+  zoomCount.style.display=multi ? "" : "none";
+  zoomCount.textContent=multi ? (zoomIdx+1)+" / "+zoomItems.length : "";
+}
+function navZoom(delta){
+  if(zoomItems.length<2) return;
+  zoomIdx=((zoomIdx+delta)%zoomItems.length+zoomItems.length)%zoomItems.length;
+  renderZoom();
+}
+function closeZoomOverlay(){
+  if(!zoomOverlay || zoomOverlay.style.display==="none") return;
+  zoomOverlay.style.display="none";
+  zoomImg.removeAttribute("src");
+  if(document.body) document.body.style.overflow=zoomPrevOverflow;
+  if(zoomReturnFocus && document.contains(zoomReturnFocus) && zoomReturnFocus.focus) zoomReturnFocus.focus();
+  zoomReturnFocus=null;
+}
+function openZoomOverlay(el){
+  ensureZoomOverlay();
+  var root=el.closest ? el.closest("[data-preview-block]") : null;
+  var candidates=root ? qsa(root, "[data-x-zoom]") : [el];
+  var group=el.getAttribute("data-x-zoom-group")||"";
+  var items=[], seen={};
+  candidates.forEach(function(cand){
+    if(group && (cand.getAttribute("data-x-zoom-group")||"")!==group) return;
+    if(cand!==el && !zoomVisible(cand)) return;
+    var item=zoomItemOf(cand);
+    if(!item.src) return;
+    var key=item.src+"\n"+item.caption;
+    if(seen[key]) return;
+    seen[key]=1;
+    items.push(item);
+  });
+  zoomIdx=-1;
+  for(var i=0;i<items.length;i++){ if(items[i].el===el){ zoomIdx=i; break; } }
+  if(zoomIdx<0){ items=[zoomItemOf(el)]; zoomIdx=0; }
+  if(!items[0] || !items[0].src) return;
+  zoomItems=items;
+  zoomReturnFocus=document.activeElement;
+  zoomPrevOverflow=document.body ? document.body.style.overflow : "";
+  if(document.body) document.body.style.overflow="hidden";
+  renderZoom();
+  zoomOverlay.style.display="flex";
+  zoomCloseBtn.focus();
+}
+qsa(document, "[data-x-zoom]").forEach(function(el){
+  el.addEventListener("click", function(e){
+    e.preventDefault();
+    openZoomOverlay(el);
+  });
+});
+// チェックリスト（data-x-check）：チェック状態はこの表示だけのもので保存しない。
+// プレビューと同じく、付けた項目の文字へ打ち消し線と色を反映する。
+qsa(document, "[data-x-check]").forEach(function(input){
+  function applyCheck(){
+    var label=input.parentElement ? input.parentElement.querySelector("[data-x-check-label]") : null;
+    if(!label) return;
+    label.style.textDecoration=input.checked ? "line-through" : "";
+    label.style.color=input.checked ? "#888" : "";
+  }
+  input.addEventListener("change", applyCheck);
+  applyCheck();
+});
 document.addEventListener("keydown", function(e){
-  if(e.key==="Escape"){ closeYtOverlay(); closeBiliOverlay(); closeVideoOverlay(); }
+  var zoomOpen=zoomOverlay && zoomOverlay.style.display!=="none";
+  if(zoomOpen && e.key==="Tab"){
+    var focusables=[zoomPrevBtn, zoomNextBtn, zoomCloseBtn].filter(function(b){ return b && b.style.display!=="none"; });
+    if(focusables.length){
+      var first=focusables[0], last=focusables[focusables.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+    return;
+  }
+  if(zoomOpen && e.key==="ArrowRight"){ e.preventDefault(); navZoom(1); return; }
+  if(zoomOpen && e.key==="ArrowLeft"){ e.preventDefault(); navZoom(-1); return; }
+  if(e.key==="Escape"){ closeZoomOverlay(); closeYtOverlay(); closeBiliOverlay(); closeVideoOverlay(); }
 });
 // ポートフォリオのサムネイルのうち YouTube／bilibili 以外のリンク（data-x-video-link）は
 // 通常リンク（target=_blank）のままクリックさせ、元のサービスを直接開く。
