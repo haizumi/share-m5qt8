@@ -9,11 +9,39 @@
   },
   "media": [
     {
+      "key": "uploads/tc29img08staged-master.png",
+      "file": "media/tc29img08staged-master.png",
+      "type": "image/png",
+      "bytes": 284309,
+      "sha256": "c82b1c4cb0bda9f0bf37e94d008c1dd45bc89885c1fdf3e7336e1fbbcec7c742"
+    },
+    {
       "key": "uploads/tc29img01tunecore-v3.png",
       "file": "media/tc29img01tunecore-v3.png",
       "type": "image/png",
       "bytes": 1061054,
       "sha256": "50da909eadb66e8a790be5542a138b166ed5d630958520f1bfd0f6ae47b23067"
+    },
+    {
+      "key": "uploads/tc29img05master1000.png",
+      "file": "media/tc29img05master1000.png",
+      "type": "image/png",
+      "bytes": 268536,
+      "sha256": "bc090e92b8cf3044c970c8e003a553b116c34958b64e00f236d9b2cb305fd9de"
+    },
+    {
+      "key": "uploads/tc29img07ssw-master.png",
+      "file": "media/tc29img07ssw-master.png",
+      "type": "image/png",
+      "bytes": 219469,
+      "sha256": "6d89a2e7907500c9f8bd947626436e3a91003283354dcdc4bedd97e6c9b04a29"
+    },
+    {
+      "key": "uploads/tc29img06split1000.png",
+      "file": "media/tc29img06split1000.png",
+      "type": "image/png",
+      "bytes": 210958,
+      "sha256": "02a699827785216150c079576cfe201f9beea1ff7d397ea2c5af717359759abc"
     },
     {
       "key": "uploads/tc29img02major-v5.png",
@@ -23,25 +51,11 @@
       "sha256": "3ac45409aa0a70fb18f977c695e98019cbfbf7aaf3c5e2a3ead28688c4a2cf51"
     },
     {
-      "key": "uploads/tc29img05rev1000.png",
-      "file": "media/tc29img05rev1000.png",
-      "type": "image/png",
-      "bytes": 332542,
-      "sha256": "ea51d2598a13c7fe59c003b312736e7e96fb71970ed6e982244e50a2a9b95d2b"
-    },
-    {
       "key": "uploads/tc29img04selfuse.png",
       "file": "media/tc29img04selfuse.png",
       "type": "image/png",
       "bytes": 1230097,
       "sha256": "a47b661b0c9c4fe9c6747116c064a9b6650eff7ae209a5bfe7ecde83eebff5e4"
-    },
-    {
-      "key": "uploads/tc29img08staged.png",
-      "file": "media/tc29img08staged.png",
-      "type": "image/png",
-      "bytes": 472530,
-      "sha256": "3263362baf350969d5d6496fc99c441049bf1eb1ddcf82875433cd4a162ff6f5"
     },
     {
       "key": "uploads/oaw8p3emy8g6wnc.png",
@@ -56,20 +70,6 @@
       "type": "image/png",
       "bytes": 2487151,
       "sha256": "d2a261437ad3c128273fd37990996b2985baefaaa6c25fe7b178257a8b1679b9"
-    },
-    {
-      "key": "uploads/tc29img06split.png",
-      "file": "media/tc29img06split.png",
-      "type": "image/png",
-      "bytes": 218960,
-      "sha256": "207e3565df0a510a72c85e3d93498bd27f76eeaeb4a6d8329a3ac9ff8c835d97"
-    },
-    {
-      "key": "uploads/tc29img07ssw.png",
-      "file": "media/tc29img07ssw.png",
-      "type": "image/png",
-      "bytes": 155446,
-      "sha256": "3911d69c9168a33070b461073e2e06d73c116e3841896a48c42d9e6f4cce89ee"
     }
   ],
   "assets": [
