@@ -1091,6 +1091,33 @@
       "clickUrl": ""
     },
     {
+      "id": "tc29panelmaster",
+      "type": "panel",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "title": "原盤権について",
+      "initialOpen": false,
+      "children": [
+        {
+          "id": "tc29img09master",
+          "type": "image",
+          "accent": "",
+          "bg": "",
+          "v": 1,
+          "src": "./blobs/dXBsb2Fkcy90YzI5aW1nMDltYXN0ZXIucG5n",
+          "blobKey": "uploads/tc29img09master.png",
+          "caption": "",
+          "alt": "原盤権についての図解。権利は著作権と原盤権の2つで印税も2本に分かれること、原盤権は最初に録音した時点で生まれ誰のものかは制作費を出した側と契約で決まること、作詞・作曲／編曲／歌唱・演奏／制作費を出した側の役割の違い、原盤制作費に含まれるもの、お金の出し方で変わる3つのパターン",
+          "width": "full",
+          "align": "center",
+          "rounded": true,
+          "clickAction": "zoom",
+          "clickUrl": ""
+        }
+      ]
+    },
+    {
       "id": "ybm4xa7my8gtoky",
       "type": "panel",
       "accent": "",
