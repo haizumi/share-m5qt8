@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "dataVersion": 2,
+  "document": {
+    "title": "FREE FLOWER レーベル内部資料",
+    "category": "内部資料",
+    "status": "下書き",
+    "template": "internal"
+  },
+  "media": [
+    {
+      "key": "uploads/tc29img01tunecore-v3.png",
+      "file": "media/tc29img01tunecore-v3.png",
+      "type": "image/png",
+      "bytes": 1061054,
+      "sha256": "50da909eadb66e8a790be5542a138b166ed5d630958520f1bfd0f6ae47b23067"
+    },
+    {
+      "key": "uploads/tc29img02major-v5.png",
+      "file": "media/tc29img02major-v5.png",
+      "type": "image/png",
+      "bytes": 687407,
+      "sha256": "3ac45409aa0a70fb18f977c695e98019cbfbf7aaf3c5e2a3ead28688c4a2cf51"
+    },
+    {
+      "key": "uploads/tc29img05rev1000.png",
+      "file": "media/tc29img05rev1000.png",
+      "type": "image/png",
+      "bytes": 332542,
+      "sha256": "ea51d2598a13c7fe59c003b312736e7e96fb71970ed6e982244e50a2a9b95d2b"
+    },
+    {
+      "key": "uploads/tc29img04selfuse.png",
+      "file": "media/tc29img04selfuse.png",
+      "type": "image/png",
+      "bytes": 1230097,
+      "sha256": "a47b661b0c9c4fe9c6747116c064a9b6650eff7ae209a5bfe7ecde83eebff5e4"
+    },
+    {
+      "key": "uploads/tc29img08staged.png",
+      "file": "media/tc29img08staged.png",
+      "type": "image/png",
+      "bytes": 472530,
+      "sha256": "3263362baf350969d5d6496fc99c441049bf1eb1ddcf82875433cd4a162ff6f5"
+    },
+    {
+      "key": "uploads/oaw8p3emy8g6wnc.png",
+      "file": "media/oaw8p3emy8g6wnc.png",
+      "type": "image/png",
+      "bytes": 1062761,
+      "sha256": "4dc2a12a1d654a7b8955be46ab33085307dd727230a8965fd097e7b771766674"
+    },
+    {
+      "key": "uploads/tc29img06split.png",
+      "file": "media/tc29img06split.png",
+      "type": "image/png",
+      "bytes": 218960,
+      "sha256": "207e3565df0a510a72c85e3d93498bd27f76eeaeb4a6d8329a3ac9ff8c835d97"
+    },
+    {
+      "key": "uploads/tc29img07ssw.png",
+      "file": "media/tc29img07ssw.png",
+      "type": "image/png",
+      "bytes": 155446,
+      "sha256": "3911d69c9168a33070b461073e2e06d73c116e3841896a48c42d9e6f4cce89ee"
+    }
+  ],
+  "assets": [
+    {
+      "file": "assets/style.css",
+      "role": "style"
+    },
+    {
+      "file": "assets/app.js",
+      "role": "script"
+    },
+    {
+      "file": "assets/reveal.css",
+      "role": "reveal-style"
+    },
+    {
+      "file": "assets/reveal.js",
+      "role": "reveal-script"
+    }
+  ]
+}

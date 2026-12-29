@@ -1,0 +1,1253 @@
+{
+  "title": "FREE FLOWER レーベル内部資料",
+  "category": "内部資料",
+  "status": "下書き",
+  "template": "internal",
+  "blocks": [
+    {
+      "id": "ff006",
+      "type": "heading",
+      "level": 1,
+      "text": "FREE FLOWER 内部資料"
+    },
+    {
+      "id": "ff017",
+      "type": "heading",
+      "level": 2,
+      "text": "コンセプト"
+    },
+    {
+      "id": "ff018",
+      "type": "heading",
+      "level": 3,
+      "text": "名称の由来"
+    },
+    {
+      "id": "26n5qpvmy7ufwhn",
+      "type": "paragraph",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "text": "__**一人一人が自分らしい方法とタイミングで花を咲かせるための環境をつくりたい**__という考えを込めました",
+      "notes": [
+        ""
+      ],
+      "fontSize": "small"
+    },
+    {
+      "id": "y2vp46nmy7u8qal",
+      "type": "cards",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "items": [
+        {
+          "title": "FREE",
+          "body": "既存のジャンルや価値観にとらわれず、自ら表現を選択できる自由"
+        },
+        {
+          "title": "FLOWER",
+          "body": "アーティスト自身と、そこから生まれる音楽・表現・才能の象徴"
+        }
+      ],
+      "columns": "1"
+    },
+    {
+      "id": "70kwes2my7vr2ms",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 3,
+      "text": "ステートメント"
+    },
+    {
+      "id": "ff023",
+      "type": "paragraph",
+      "text": "「FREE FLOWER」は一人一人の個性を大切にする音楽レーベルです。\n決まったジャンルや完成形を押し付けず、アーティスト自身が選んだ方法で表現し、その作品を育て、誰かの元へ届いていくための場所を作っていきます。",
+      "marginY": "standard"
+    },
+    {
+      "id": "omiyvsnmy7ut35u",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small",
+      "hidden": false
+    },
+    {
+      "id": "mag7jxemy7w2lc2",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 2,
+      "text": "事業内容"
+    },
+    {
+      "id": "b1d07r2my7w5cy2",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 3,
+      "text": "組織図"
+    },
+    {
+      "id": "ff011",
+      "type": "orgChart",
+      "parent": {
+        "title": "HighLight Tokyo合同会社",
+        "sub": "",
+        "badge": ""
+      },
+      "children": [
+        {
+          "title": "FREE FLOWER",
+          "sub": "音楽レーベル事業",
+          "badge": ""
+        },
+        {
+          "title": "アラズヨ",
+          "sub": "コンテンツ制作事業・IP創出",
+          "badge": ""
+        }
+      ]
+    },
+    {
+      "id": "ff032",
+      "type": "compareCards",
+      "items": [
+        {
+          "title": "FREE FLOWER",
+          "sub": "",
+          "rows": [
+            {
+              "label": "事業形態",
+              "value": "B2B2C／D2C"
+            },
+            {
+              "label": "主な相手",
+              "value": "自社アーティスト・外部アーティスト"
+            },
+            {
+              "label": "マネタイズ",
+              "value": "印税、イベント・関連グッズなど"
+            },
+            {
+              "label": "役割",
+              "value": "楽曲配信・管理、イベント・グッズ制作など"
+            }
+          ]
+        },
+        {
+          "title": "アラズヨ",
+          "sub": "",
+          "rows": [
+            {
+              "label": "事業形態",
+              "value": "B2B／B2B2C／D2C"
+            },
+            {
+              "label": "主な相手",
+              "value": "VTuber、アーティスト、アイドル、ゲームなど"
+            },
+            {
+              "label": "マネタイズ",
+              "value": "コンテンツ制作費・印税など"
+            },
+            {
+              "label": "役割",
+              "value": "各種コンテンツ制作など"
+            }
+          ]
+        }
+      ],
+      "divShow": "on",
+      "divStyle": "dashed"
+    },
+    {
+      "id": "sv2ffx6my7w5rxu",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 3,
+      "text": "詳細・強み"
+    },
+    {
+      "id": "y7mhilumy7uu3jd",
+      "type": "cards",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "items": [
+        {
+          "title": "個性の尊重",
+          "body": "アーティスト一人一人を尊重し、継続的な作品づくり・活動が可能な環境を構築"
+        },
+        {
+          "title": "ワンストップ制作",
+          "body": "楽曲制作からリリース、関連イベント・グッズの制作などをワンストップ制作による窓口を一本化"
+        }
+      ],
+      "columns": "2"
+    },
+    {
+      "id": "re7ka08my7uzzlk",
+      "type": "notice",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "tone": "info",
+      "text": "まだ知られていない才能や表現の発見にも繋げていきます"
+    },
+    {
+      "id": "ff034",
+      "type": "iconGrid",
+      "items": [
+        {
+          "icon": "♪",
+          "title": "デジタル配信",
+          "body": "TuneCore を通じて楽曲を配信・管理します",
+          "badge": "",
+          "wide": false
+        },
+        {
+          "icon": "●",
+          "title": "グッズ制作",
+          "body": "CD・関連グッズの制作や販売を行います\nタワーレコードのオンライン・店舗へ流通可能です",
+          "badge": "条件次第"
+        },
+        {
+          "icon": "★",
+          "title": "イベント制作",
+          "body": "レーベル主催によるイベントを企画・制作し、アーティストの活動の場を広げます\nまた、同人音楽即売会を始めとしたイベントへの出展・頒布も行います",
+          "wide": true,
+          "badge": "条件次第"
+        },
+        {
+          "icon": "◆",
+          "title": "コンテンツ制作",
+          "body": "音楽だけでなく、映像やイラストなどの制作も承ります",
+          "badge": "条件次第",
+          "wide": true
+        }
+      ]
+    },
+    {
+      "id": "9pjs8camy7v1j1k",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "odi20qumy7nmkw3",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 2,
+      "text": "事業ルーティン"
+    },
+    {
+      "id": "ff013",
+      "type": "circularChart",
+      "center": "↻",
+      "items": [
+        {
+          "label": "アーティスト選定",
+          "sub": "要スケジュール調整"
+        },
+        {
+          "label": "契約締結",
+          "sub": ""
+        },
+        {
+          "label": "楽曲制作",
+          "sub": ""
+        },
+        {
+          "label": "その他の制作",
+          "sub": "※映像・イラストなどは任意"
+        },
+        {
+          "label": "リリース",
+          "sub": ""
+        },
+        {
+          "label": "リスナー",
+          "sub": ""
+        },
+        {
+          "label": "グッズ・イベント実施",
+          "sub": "※条件あり"
+        },
+        {
+          "label": "収益と実績",
+          "sub": ""
+        }
+      ],
+      "mode": "cycle",
+      "v": 1,
+      "centerTitle": "",
+      "centerSub": "（補足）",
+      "steps": [
+        {
+          "icon": "🌱",
+          "title": "ステップ1",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "💼",
+          "title": "ステップ2",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "👥",
+          "title": "ステップ3",
+          "body": "説明を書きます。"
+        },
+        {
+          "icon": "♥",
+          "title": "ステップ4",
+          "body": "説明を書きます。"
+        }
+      ]
+    },
+    {
+      "id": "vjtu65wmy7xb7oy",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "ff035",
+      "type": "heading",
+      "level": 2,
+      "text": "運営体制"
+    },
+    {
+      "id": "74vr4h9my7wixeg",
+      "type": "personCards",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "items": [
+        {
+          "name": "FREE FLOWER",
+          "tag": "音楽レーベル",
+          "body": "",
+          "roles": [
+            {
+              "name": "長谷",
+              "role": "代表"
+            },
+            {
+              "name": "NoiR／AKaRI",
+              "role": "運営"
+            },
+            {
+              "name": "ハイズミ",
+              "role": "運営"
+            }
+          ]
+        },
+        {
+          "name": "NoWorld",
+          "tag": "所属アーティスト",
+          "body": "",
+          "roles": [
+            {
+              "name": "NoiR",
+              "role": "作詞／作曲／ボーカル"
+            },
+            {
+              "name": "ハイズミ",
+              "role": "マネジメント／世界観ディレクション／映像制作"
+            }
+          ]
+        },
+        {
+          "name": "AKaRI",
+          "tag": "所属アーティスト",
+          "body": "",
+          "roles": [
+            {
+              "name": "AKaRI",
+              "role": "作詞／作曲／ボーカル"
+            }
+          ]
+        },
+        {
+          "name": "アラズヨ",
+          "tag": "コンテンツ制作事業",
+          "body": "",
+          "roles": [
+            {
+              "name": "NoiR／AKaRI",
+              "role": "運営／ディレクター／サウンド"
+            },
+            {
+              "name": "ハイズミ",
+              "role": "運営／プロデューサー"
+            },
+            {
+              "name": "やっすん",
+              "role": "サウンド"
+            },
+            {
+              "name": "Hmt2",
+              "role": "サウンド"
+            },
+            {
+              "name": "Asukara",
+              "role": "映像"
+            },
+            {
+              "name": "月錆",
+              "role": "イラスト"
+            },
+            {
+              "name": "終宵ロギ",
+              "role": "漫画"
+            }
+          ]
+        }
+      ],
+      "chipsTitle": "",
+      "chips": []
+    },
+    {
+      "id": "4i20q8xmy7xbjob",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "ff047",
+      "type": "heading",
+      "level": 2,
+      "text": "リリースまでの大まかな流れ"
+    },
+    {
+      "id": "ff048",
+      "type": "heading",
+      "level": 3,
+      "text": "フェーズA"
+    },
+    {
+      "id": "pj4flmjmy7xero2",
+      "type": "stepsDetail",
+      "accent": "",
+      "bg": "",
+      "v": 2,
+      "items": [
+        {
+          "title": "オファー・企画",
+          "body": "担当：営業",
+          "note": "アーティストの営業リストを作成し、楽曲リリースのオファーをする",
+          "tabs": []
+        },
+        {
+          "title": "ミーティング",
+          "body": "担当：制作進行",
+          "note": "音楽レーベルの事業説明を行う\n制作内容（シングル／EP／アルバム）、リリース時期、制作スケジュールを確認する",
+          "tabs": []
+        },
+        {
+          "title": "契約締結",
+          "body": "担当：HighLight Tokyo",
+          "note": "ミーティング後、正式に実施することが決まり次第、契約書を締結する",
+          "tabs": []
+        }
+      ]
+    },
+    {
+      "id": "ff050",
+      "type": "heading",
+      "level": 3,
+      "text": "フェーズB"
+    },
+    {
+      "id": "ff051",
+      "type": "stepsDetail",
+      "items": [
+        {
+          "title": "ヒアリング",
+          "body": "担当：サウンドディレクター",
+          "note": "楽曲のテーマや方向性を決める",
+          "tabs": []
+        },
+        {
+          "title": "ワンコーラス制作",
+          "body": "担当：サウンドクリエイター",
+          "note": "楽曲の雰囲気が分かるワンコーラスのデモを作成。リテイクについては別途記載",
+          "tabs": []
+        },
+        {
+          "title": "フルコーラス制作",
+          "body": "担当：サウンドクリエイター",
+          "note": "ワンコーラスの承認後、フルコーラス音源を作成。リテイクについては別途記載",
+          "tabs": []
+        },
+        {
+          "title": "レコーディング",
+          "body": "担当：サウンドディレクター、サウンドクリエイター",
+          "note": "スタジオ手配と日程調整、当日のレコーディングを行う",
+          "tabs": []
+        },
+        {
+          "title": "ボーカルMIX・マスタリング",
+          "body": "担当：サウンドクリエイター",
+          "note": "レコーディング後、完成音源に仕上げる",
+          "tabs": []
+        },
+        {
+          "title": "検品・納品",
+          "body": "担当：サウンドディレクター",
+          "note": "完成音源のクオリティチェック後、修正が無ければ納品します",
+          "tabs": []
+        },
+        {
+          "title": "請求書作成・提出",
+          "body": "担当：サウンドディレクター",
+          "note": "コンテンツ制作費の請求書をHighLight Tokyoに送付する",
+          "tabs": []
+        }
+      ]
+    },
+    {
+      "id": "ff052",
+      "type": "heading",
+      "level": 3,
+      "text": "フェーズC"
+    },
+    {
+      "id": "eokuz1vmy7yh7po",
+      "type": "stepsDetail",
+      "accent": "",
+      "bg": "",
+      "v": 2,
+      "items": [
+        {
+          "title": "リリース準備をする",
+          "body": "担当：TuneCore管理者",
+          "note": "TuneCoreでスプリット（収益分配）を含む、各情報の登録を行う",
+          "tabs": []
+        },
+        {
+          "title": "楽曲情報を管理する",
+          "body": "担当：制作進行",
+          "note": "楽曲情報（ISRCなど）を管理シートに記帳する",
+          "tabs": []
+        },
+        {
+          "title": "各種告知・更新",
+          "body": "担当：WEB、SNS",
+          "note": "SNS、プレスリリース（記事作成）、コーポレートサイトを更新し、お知らせする",
+          "tabs": []
+        },
+        {
+          "title": "プロモーション",
+          "body": "担当：制作進行など",
+          "note": "（条件に応じて）プロモーション施策を実施し、再生回数などの向上を図る",
+          "tabs": []
+        },
+        {
+          "title": "分析",
+          "body": "担当：TuneCore管理者",
+          "note": "楽曲の配信レポートや売上の確認を行う",
+          "tabs": []
+        },
+        {
+          "title": "関連グッズ・イベントの検討",
+          "body": "担当：長谷＋運営",
+          "note": "配信状況などに応じて関連するグッズやイベントを社内で検討する",
+          "tabs": []
+        },
+        {
+          "title": "お支払い",
+          "body": "担当：HighLight Tokyo",
+          "note": "アーティストへ支払い額を共有し、請求書を受け取り後、お支払いを完了する",
+          "tabs": []
+        }
+      ]
+    },
+    {
+      "id": "ff061",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "楽曲の配信リリースは、すべてTuneCore Japanを通じて行う",
+        "著作権の管理は、TuneCoreの著作権管理サービスを使う",
+        "JASRACと直接契約はしない",
+        "TuneCore Japanを通じた配信で、TuneCore上でスプリット（収益分配）を設定すること",
+        "CD化やタワーレコードへの流通は、運営内で話し合って決めること"
+      ]
+    },
+    {
+      "id": "468cf3zmy7zmvkt",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "ff059",
+      "type": "heading",
+      "level": 2,
+      "text": "お金の分配"
+    },
+    {
+      "id": "sjfia8qmy7zscz9",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 3,
+      "text": "スプリット"
+    },
+    {
+      "id": "ff063",
+      "type": "splitCards",
+      "items": [
+        {
+          "label": "作詞",
+          "pct": 10
+        },
+        {
+          "label": "作曲",
+          "pct": 10
+        },
+        {
+          "label": "歌唱",
+          "pct": 5
+        }
+      ],
+      "note": "母数は原盤収益です。作詞・作曲・歌唱の合計は25%です。",
+      "columns": "3"
+    },
+    {
+      "id": "z217nlqmy7zvsqk",
+      "type": "splitCards",
+      "items": [
+        {
+          "label": "FREE FLOWER",
+          "pct": 45,
+          "color": "#ff0000"
+        },
+        {
+          "label": "アラズヨ",
+          "pct": 30,
+          "color": "#fbbf24"
+        }
+      ],
+      "note": "母数は原盤収益です。FREE FLOWER・アラズヨの合計は75%で、上の作詞・作曲・歌唱と合わせて100%です。",
+      "columns": "2"
+    },
+    {
+      "id": "le6wqbcmy805tp6",
+      "type": "notice",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "tone": "info",
+      "text": "レーベルはTuneCoreの維持費を始め、様々な部分に対する数字となっています"
+    },
+    {
+      "id": "ne93j26my7zu8is",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 3,
+      "text": "イベント"
+    },
+    {
+      "id": "v7y6fm5my7zusgk",
+      "type": "splitCards",
+      "items": [
+        {
+          "label": "アラズヨ",
+          "pct": 0,
+          "color": "#fbbf24"
+        }
+      ],
+      "note": "",
+      "columns": "1"
+    },
+    {
+      "id": "im7sz1pmy7zx9jo",
+      "type": "notice",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "tone": "info",
+      "text": "特定の数値が定まっていないため、現在は 0% としています"
+    },
+    {
+      "id": "h4aah6amy7zss1o",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 3,
+      "text": "コンテンツ制作費"
+    },
+    {
+      "id": "6912zr5my7zt018",
+      "type": "splitCards",
+      "items": [
+        {
+          "label": "クリエイター",
+          "pct": 70
+        },
+        {
+          "label": "HighLight Tokyo",
+          "pct": 15,
+          "color": "#ff0000"
+        },
+        {
+          "label": "アラズヨ",
+          "pct": 15,
+          "color": "#fbbf24"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "2mkjlibmy7zymnn",
+      "type": "notice",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "tone": "info",
+      "text": "コンテンツ制作事業と同様、制作費から経費（外部委託費）を差し引いた額を分配します"
+    },
+    {
+      "id": "5c3rqx7my82nzok",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "ff084",
+      "type": "heading",
+      "level": 2,
+      "text": "プロモーション施策案"
+    },
+    {
+      "id": "z61mo5ymy86wxmz",
+      "type": "cards",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "items": [
+        {
+          "title": "再生数ストレッチゴール方式",
+          "body": "Spotify、YouTube、SNSの反響などが目標値を超えたら、CD化／流通する"
+        },
+        {
+          "title": "プレオーダー方式",
+          "body": "BOOTHやBASEなどで事前予約を受け付け、目標予約枚数を達成したらCD化／流通する"
+        },
+        {
+          "title": "記念／周年／リリースイベント連動",
+          "body": "特典付き限定盤で販売し、販売数の増加を見込む"
+        }
+      ],
+      "columns": "1"
+    },
+    {
+      "id": "ta9ixhhmy86yw0r",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "ff110",
+      "type": "heading",
+      "level": 2,
+      "text": "リテイクについて"
+    },
+    {
+      "id": "ff111",
+      "type": "heading",
+      "level": 3,
+      "text": "初期運用ルール案"
+    },
+    {
+      "id": "ff112",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "承認前は、クリエイターの技術習熟とリスクヘッジのため、リテイクは何度も受け付ける",
+        "承認後は微調整は受け付けるが、大幅な修正は基本的に「再依頼」になる"
+      ]
+    },
+    {
+      "id": "upso5k8my86zh2q",
+      "type": "cards",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "items": [
+        {
+          "title": "ラフ・デモ確定前",
+          "body": "大幅な修正は最大2回まで無料\n微調整は最大5回まで無料\nそれ以上はリテイク代が発生"
+        },
+        {
+          "title": "ラフ・デモ確定後",
+          "body": "再依頼の形で請求する"
+        }
+      ]
+    },
+    {
+      "id": "ff115",
+      "type": "notice",
+      "tone": "info",
+      "text": "更に良い案があれば、そちらを採用します"
+    },
+    {
+      "id": "ger4q3imy873hsa",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "ff067",
+      "type": "heading",
+      "level": 2,
+      "text": "アイデア"
+    },
+    {
+      "id": "qok8xnkmy82npe4",
+      "type": "heading",
+      "level": 3,
+      "text": "ストック楽曲の買取り"
+    },
+    {
+      "id": "ff068",
+      "type": "paragraph",
+      "text": "音楽コンペの未採用曲や自主制作曲を『ストック曲』として、\n運営の判断でレーベルが買い取り、アーティストへの提供曲としてリリースする仕組みです。"
+    },
+    {
+      "id": "ff069",
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "楽曲コンペの未採用曲、自主制作曲をストック曲として登録する",
+        "レーベル内で話し合って、買い取るかどうか決める",
+        "クリエイターに買い取りを打診し、条件を提示する",
+        "合意後、完成音源として仕上げてアーティストへ提供する",
+        "請求書を受け取り、クリエイターへお支払いする"
+      ]
+    },
+    {
+      "id": "ff070",
+      "type": "heading",
+      "level": 3,
+      "text": "買い取った曲の活用先"
+    },
+    {
+      "id": "ff071",
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "所属アーティストへの提供曲としてレーベルからリリースする",
+        "外部アーティストへの提供曲としてレーベルからリリースする",
+        "コンピレーションアルバムへの収録",
+        "映像・ゲーム・CMなどへのタイアップの候補曲として営業する",
+        "カラオケとして配信する（別途費用が必要です）"
+      ]
+    },
+    {
+      "id": "vop7hepmy884od8",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "l84onf6my835mcp",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 2,
+      "text": "TuneCoreの収益構造について"
+    },
+    {
+      "id": "tc29sl01para",
+      "type": "paragraph",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "text": "権利は**原盤権**と**著作権**の2つ。1つの楽曲に対し、2つの収益が発生します"
+    },
+    {
+      "id": "tc29img01tunecore",
+      "type": "image",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "src": "./blobs/dXBsb2Fkcy90YzI5aW1nMDF0dW5lY29yZS12My5wbmc",
+      "blobKey": "uploads/tc29img01tunecore-v3.png",
+      "caption": "図の表示は、JASRACから受け取った額から手数料15%を引いて残りが手元へ、という意味です",
+      "alt": "TuneCore Japan 収益と分配の仕組み。原盤権ベースの収益と著作権ベースの収益の2系統の流れ",
+      "width": "full",
+      "align": "center",
+      "rounded": true,
+      "clickAction": "none",
+      "clickUrl": ""
+    },
+    {
+      "id": "r0v3qtymy82tgub",
+      "type": "notice",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "tone": "info",
+      "text": "TuneCoreのスプリットは基本的に「原盤側の収益」です\n「著作権側の収益」は著作権管理サービスに登録しないと発生しません"
+    },
+    {
+      "id": "54z42gimy8i43ai",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "tc29hrevsim",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 3,
+      "text": "収益シュミレーション"
+    },
+    {
+      "id": "tc29img05rev1000",
+      "type": "image",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "src": "./blobs/dXBsb2Fkcy90YzI5aW1nMDVyZXYxMDAwLnBuZw",
+      "blobKey": "uploads/tc29img05rev1000.png",
+      "caption": "",
+      "alt": "収益シュミレーション。売上1,000円の内訳。原盤収益550円、著作権収益は手数料を引いて約115.39円、合計約665.39円",
+      "width": "full",
+      "align": "center",
+      "rounded": true,
+      "clickAction": "zoom",
+      "clickUrl": ""
+    },
+    {
+      "id": "mgee487my8j01me",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "tc29img06split",
+      "type": "image",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "src": "./blobs/dXBsb2Fkcy90YzI5aW1nMDZzcGxpdC5wbmc",
+      "blobKey": "uploads/tc29img06split.png",
+      "caption": "",
+      "alt": "スプリット案。母数は原盤収益550円。作詞55円、作曲55円、歌唱27.5円、FREE FLOWER 247.5円、アラズヨ165円",
+      "width": "full",
+      "align": "center",
+      "rounded": true,
+      "clickAction": "zoom",
+      "clickUrl": ""
+    },
+    {
+      "id": "tc29img07ssw",
+      "type": "image",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "src": "./blobs/dXBsb2Fkcy90YzI5aW1nMDdzc3cucG5n",
+      "blobKey": "uploads/tc29img07ssw.png",
+      "caption": "",
+      "alt": "作詞・作曲・歌唱を全部やる人。売上1,000円あたり、原盤側は作詞55円＋作曲55円＋歌唱27.5円＝137.5円（母数は原盤収益550円）、著作権側約115.39円、合計約252.89円",
+      "width": "full",
+      "align": "center",
+      "rounded": true,
+      "clickAction": "zoom",
+      "clickUrl": ""
+    },
+    {
+      "id": "tc29img08staged",
+      "type": "image",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "src": "./blobs/dXBsb2Fkcy90YzI5aW1nMDhzdGFnZWQucG5n",
+      "blobKey": "uploads/tc29img08staged.png",
+      "caption": "",
+      "alt": "段階シミュレーション。売上1,000円、10,000円、100,000円、500,000円の場合の原盤収益、著作権収益、合計、スプリット、作詞・作曲・歌唱を全部やる人の取り分",
+      "width": "full",
+      "align": "center",
+      "rounded": true,
+      "clickAction": "zoom",
+      "clickUrl": ""
+    },
+    {
+      "id": "l7i9p6tmy8i3vzv",
+      "type": "heading",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "level": 3,
+      "text": "一般的な構造例とメリット・デメリットなど"
+    },
+    {
+      "id": "tc29img02major",
+      "type": "image",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "src": "./blobs/dXBsb2Fkcy90YzI5aW1nMDJtYWpvci12NS5wbmc",
+      "blobKey": "uploads/tc29img02major-v5.png",
+      "caption": "制作費をもらった上で原盤収益も分け合うFREE FLOWERの形は、一般的なレーベル契約と比べると特殊です",
+      "alt": "メジャーレーベルにおける権利と収益配分の仕組み。作詞家・作曲家、シンガーソングライター、レーベル・事務所ごとの原盤権・著作権の配分",
+      "width": "full",
+      "align": "center",
+      "rounded": true,
+      "clickAction": "zoom",
+      "clickUrl": "",
+      "borderStyle": "solid",
+      "radius": "none"
+    },
+    {
+      "id": "smbp9fymy8hz55f",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "tc29img03merit",
+      "type": "image",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "src": "./blobs/dXBsb2Fkcy9vYXc4cDNlbXk4ZzZ3bmMucG5n",
+      "blobKey": "uploads/oaw8p3emy8g6wnc.png",
+      "caption": "",
+      "alt": "TuneCore Japan 著作権管理サービス 利用する・しないの比較図。メリット・デメリット",
+      "width": "full",
+      "align": "center",
+      "rounded": true,
+      "clickAction": "zoom",
+      "clickUrl": ""
+    },
+    {
+      "id": "dtsr2wpmy8hz9mb",
+      "type": "spacer",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "height": "small"
+    },
+    {
+      "id": "tc29img04selfuse",
+      "type": "image",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "src": "./blobs/dXBsb2Fkcy90YzI5aW1nMDRzZWxmdXNlLnBuZw",
+      "blobKey": "uploads/tc29img04selfuse.png",
+      "caption": "",
+      "alt": "TuneCore著作権管理中『自分自身の利用』で費用が発生するケース一覧。自作曲でもJASRACへの手続き・使用料が発生する場面と、免除になる例外",
+      "width": "full",
+      "align": "center",
+      "rounded": true,
+      "clickAction": "zoom",
+      "clickUrl": ""
+    },
+    {
+      "id": "ybm4xa7my8gtoky",
+      "type": "panel",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "title": "出典リンク一覧",
+      "children": [
+        {
+          "id": "tc29sl13links",
+          "type": "links",
+          "accent": "",
+          "bg": "",
+          "v": 2,
+          "items": [
+            {
+              "kind": "url",
+              "label": "みずほ銀行 産業調査部「コンテンツ産業の展望2022」音楽産業",
+              "url": "https://www.mizuhobank.co.jp/corporate/industry/sangyou/pdf/1069_04.pdf",
+              "note": "原盤印税12〜16%、歌唱印税1〜3%平均（母数は定価）"
+            },
+            {
+              "kind": "url",
+              "label": "TuneCore Japan 著作権管理サービス",
+              "url": "https://etb.tunecore.co.jp/features/publishing",
+              "note": "サービス自体の料金はなし、著作権収益から手数料15%（母数はJASRAC受取額）"
+            },
+            {
+              "kind": "url",
+              "label": "JASRAC管理手数料料率表",
+              "url": "https://www.jasrac.or.jp/information/release/pdf/administrative-expense-rates.pdf",
+              "note": "インタラクティブ配信区分9.5%（DL販売も同区分）"
+            },
+            {
+              "kind": "url",
+              "label": "音楽ナタリー「印税ってどうやったらもらえるの？」",
+              "url": "https://natalie.mu/music/column/580181",
+              "note": "印税3分類の入り口"
+            },
+            {
+              "kind": "url",
+              "label": "印税の3分類（Wikipedia「印税」）",
+              "url": "https://ja.wikipedia.org/wiki/印税",
+              "note": "受け取り先の並び"
+            }
+          ]
+        }
+      ],
+      "initialOpen": true
+    },
+    {
+      "id": "ky6kquvmy8c6ktp",
+      "type": "panel",
+      "accent": "",
+      "bg": "",
+      "v": 1,
+      "title": "未決定内容",
+      "children": [
+        {
+          "id": "ff079",
+          "type": "heading",
+          "level": 3,
+          "text": "コンテンツの権利や支払いについて"
+        },
+        {
+          "id": "90fgbgcmy8jst7t",
+          "type": "faq",
+          "accent": "",
+          "bg": "",
+          "v": 1,
+          "items": [
+            {
+              "q": "制作費などのリクープ（回収）はどうするか？",
+              "a": "1. 回収し終えた後から報酬が支払われる\n2. 回収し終える前から報酬が支払われる"
+            },
+            {
+              "q": "著作者人格権の扱いはどうするか？",
+              "a": "基本的に不行使とする"
+            },
+            {
+              "q": "アーティストへの支払いのタイミングはいつにするか？",
+              "a": "1. 収益が発生してから60日以内の支払い\n2. 最低振込額を決め、金額に達してから60日後の支払い"
+            },
+            {
+              "q": "各コンテンツの制作費はどうするか？",
+              "a": "・オリジナル楽曲：最低10万円\n・inst音源：最低2万円\n・その他：応相談"
+            },
+            {
+              "q": "原盤権はどうするか？",
+              "a": "・諸々の予算をレーベル側が負担する場合は原盤権は基本的に 100％ FREE FLOWER が所有する\n・その上でスプリットがあるので基本的に好条件であることを説明する"
+            },
+            {
+              "q": "コンペで制作した楽曲の権利はどうするか？",
+              "a": "クリエイターから作家事務所に連絡し、コンペ以外の利用許諾を得る"
+            }
+          ]
+        },
+        {
+          "id": "ff082",
+          "type": "heading",
+          "level": 3,
+          "text": "退所後の楽曲の取り扱いについて"
+        },
+        {
+          "id": "mwfqv1amy8kac1i",
+          "type": "faq",
+          "accent": "",
+          "bg": "",
+          "v": 1,
+          "items": [
+            {
+              "q": "退所したクリエイターの楽曲原盤権はどうなるか？",
+              "a": "在籍中にリリースした楽曲の原盤権は退所後もレーベルに帰属します"
+            },
+            {
+              "q": "著作権に関してはどうなるか？",
+              "a": "退所後、著作権はクリエイターへ残す形となる"
+            },
+            {
+              "q": "著作者人格権はどうなるか？",
+              "a": "・移管ができない権利のため、元からクリエイターへ帰属します\n・ただし、契約書によって著作者人格権の行使を禁ずる場合がある"
+            },
+            {
+              "q": "レーベル楽曲を再収録、他のアーティストへ提供したい場合、どうするか？",
+              "a": "・実績やクレジット表記は自由\n・基本的にレーベルに相談し、再収録や他アーティストへ提供する場合などはレーベルに相談する"
+            },
+            {
+              "q": "原盤収益、著作権収益についてはどうなるか？",
+              "a": "在籍中と変わらず、支払われる"
+            }
+          ]
+        }
+      ],
+      "initialOpen": false
+    }
+  ],
+  "header": {
+    "enabled": false,
+    "kicker": "",
+    "title": "",
+    "subtitle": "",
+    "lead": "",
+    "meta": "",
+    "bg": "",
+    "textColor": "",
+    "accent": ""
+  },
+  "footer": {
+    "enabled": false,
+    "text": "FREE FLOWER レーベル内部資料／ 運営：HighLight Tokyo合同会社",
+    "bg": "",
+    "textColor": "",
+    "accent": ""
+  },
+  "settings": {
+    "fontSize": "standard",
+    "paperBg": "",
+    "theme": "blue",
+    "dataVersion": 2
+  }
+}
